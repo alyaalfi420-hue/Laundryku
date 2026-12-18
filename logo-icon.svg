@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="blueIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <linearGradient id="waterWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <filter id="iconGlow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2563EB" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#iconGlow)">
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#blueIconGrad)" />
+    <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" />
+
+    <!-- Top dashboard buttons -->
+    <circle cx="16" cy="14" r="2.5" fill="#38BDF8" />
+    <circle cx="24" cy="14" r="2" fill="#ffffff" opacity="0.85" />
+    <circle cx="31" cy="14" r="2" fill="#ffffff" opacity="0.85" />
+    <line x1="39" y1="14" x2="48" y2="14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Drum Circle -->
+    <circle cx="32" cy="36" r="17" stroke="#BAE6FD" stroke-width="3" fill="#0B1F3A" opacity="0.95" />
+
+    <!-- Water wave -->
+    <path d="M 20 37 Q 26 31 32 37 T 44 37 A 12 12 0 0 1 20 37 Z" fill="url(#waterWave)" opacity="0.95"/>
+    <circle cx="26" cy="32" r="2" fill="#ffffff" opacity="0.95"/>
+    <circle cx="36" cy="31" r="1.8" fill="#ffffff" opacity="0.95"/>
+    <circle cx="31" cy="42" r="1.8" fill="#2563EB" opacity="0.85"/>
+
+    <!-- Sparkle clean star -->
+    <path d="M 50 8 Q 50 14 55 14 Q 50 14 50 20 Q 50 14 45 14 Q 50 14 50 8 Z" fill="#E0F2FE"/>
+  </g>
+</svg>

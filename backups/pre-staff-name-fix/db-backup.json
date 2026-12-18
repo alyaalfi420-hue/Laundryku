@@ -1,0 +1,198 @@
+{
+  "orders": [
+    {
+      "resi": "LK-202611-3415",
+      "customerName": "dzaky",
+      "customerPhone": "081298765432",
+      "phone": "081298765432",
+      "address": "Polinela, Bandar Lampung, Lampung, 35144",
+      "serviceId": "cuci-setrika",
+      "serviceName": "Cuci Setrika",
+      "pricePerKg": 9000,
+      "estWeight": 5,
+      "estimatedWeight": 5,
+      "actualWeight": 5,
+      "weight": 5,
+      "deliveryType": "Kurir Antar-Jemput",
+      "deliveryFee": 5000,
+      "voucherCode": "BERSIHHEMAT10",
+      "discount": 4500,
+      "voucherDiscount": 4500,
+      "totalPrice": 45500,
+      "totalAmount": 45500,
+      "finalAmount": 45500,
+      "estimatedTotal": 45500,
+      "paymentMethod": "QRIS Midtrans",
+      "paymentStatus": "Menunggu Pembayaran",
+      "courier": "Rian Pratama",
+      "courierPhone": "+62 882-7416-4489",
+      "courierVehicle": "Honda Vario B 4910 SKS",
+      "notes": "-",
+      "stage": 2,
+      "status": "Diterima di Outlet",
+      "createdAt": "26 Nov 2026, 18:39 WIB",
+      "timeline": [
+        {
+          "stage": 1,
+          "title": "Pesanan Diterima & Dijadwalkan",
+          "time": "26 Nov 2026, 18:39 WIB",
+          "done": true
+        },
+        {
+          "stage": 2,
+          "title": "Dijemput Kurir",
+          "time": "Dalam Jadwal",
+          "done": true
+        },
+        {
+          "stage": 3,
+          "title": "Diterima & Ditimbang di Outlet",
+          "time": "-",
+          "done": false
+        },
+        {
+          "stage": 4,
+          "title": "Proses Pencucian Higienis",
+          "time": "-",
+          "done": false
+        },
+        {
+          "stage": 5,
+          "title": "Pengeringan & Setrika Uap",
+          "time": "-",
+          "done": false
+        },
+        {
+          "stage": 6,
+          "title": "Quality Control & Siap Diantar",
+          "time": "-",
+          "done": false
+        },
+        {
+          "stage": 7,
+          "title": "Selesai Diterima Pelanggan",
+          "time": "-",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "cuci-kering",
+      "name": "Cuci Kering",
+      "price": 7000,
+      "unit": "/kg",
+      "desc": "Cuci higienis, pengeringan mesin, lipat rapi.",
+      "icon": "local_laundry_service",
+      "duration": "24 Jam",
+      "status": "active",
+      "isPopular": false
+    },
+    {
+      "id": "cuci-setrika",
+      "name": "Cuci Setrika",
+      "price": 9000,
+      "unit": "/kg",
+      "desc": "Cuci, pewangi premium, setrika uap anti kusut.",
+      "icon": "iron",
+      "duration": "24 Jam",
+      "status": "active",
+      "isPopular": true
+    },
+    {
+      "id": "setrika-aja",
+      "name": "Setrika Aja",
+      "price": 6000,
+      "unit": "/kg",
+      "desc": "Khusus pakaian kering, setrika uap presisi & hanger/lipat.",
+      "icon": "dry_cleaning",
+      "duration": "12 Jam",
+      "status": "active",
+      "isPopular": false
+    }
+  ],
+  "vouchers": [
+    {
+      "code": "BERSIHHEMAT10",
+      "discountPercent": 10,
+      "maxDiscount": 20000,
+      "type": "percent",
+      "desc": "Diskon 10% s.d. Rp 20.000 untuk paket Cuci Setrika",
+      "status": "active"
+    },
+    {
+      "code": "DISKON10",
+      "discountPercent": 10,
+      "maxDiscount": 20000,
+      "type": "percent",
+      "desc": "Diskon 10% s.d. Rp 20.000 untuk semua layanan",
+      "status": "active"
+    },
+    {
+      "code": "LAUNDRYHEMAT",
+      "discountFixed": 5000,
+      "type": "fixed",
+      "desc": "Potongan langsung Rp 5.000 untuk minimal order 5kg",
+      "status": "active"
+    }
+  ],
+  "staff": [
+    {
+      "id": "staf-1",
+      "name": "Budi Santoso",
+      "email": "admin@laundryku.co.id",
+      "phone": "0812-3456-7890",
+      "role": "admin",
+      "roleLabel": "Administrator Outlet",
+      "status": "active",
+      "joined": "12 Jan 2024",
+      "hasPassword": false
+    },
+    {
+      "id": "staf-1795692357787",
+      "name": "udin shopee",
+      "email": "kurir.udin@laundryku.co.id",
+      "phone": "0857-2281-7035",
+      "role": "kurir",
+      "roleLabel": "Kurir Ekspedisi",
+      "status": "active",
+      "joined": "26 Nov 2026",
+      "hasPassword": false
+    },
+    {
+      "id": "staf-2",
+      "name": "Melati Indah",
+      "email": "kasir1@laundryku.co.id",
+      "phone": "0813-7788-9900",
+      "role": "kasir",
+      "roleLabel": "Kasir Utama",
+      "status": "active",
+      "joined": "01 Feb 2024",
+      "hasPassword": false
+    },
+    {
+      "id": "staf-3",
+      "name": "siti",
+      "email": "siti_kasir@laundryku.co.id",
+      "phone": "+62 882-7416-4489",
+      "role": "kasir",
+      "roleLabel": "Kasir Outlet",
+      "status": "active",
+      "joined": "26 Nov 2026",
+      "hasPassword": false
+    },
+    {
+      "id": "staf-4",
+      "name": "Deni Saputra",
+      "email": "kurir.deni@laundryku.co.id",
+      "phone": "0819-1122-3344",
+      "role": "kurir",
+      "roleLabel": "Kurir Wilayah 2",
+      "status": "active",
+      "vehicle": "Honda Scoopy B 3122 TGG",
+      "joined": "10 Apr 2024",
+      "hasPassword": false
+    }
+  ]
+}

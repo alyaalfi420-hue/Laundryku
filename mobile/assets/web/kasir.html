@@ -1,0 +1,990 @@
+<!DOCTYPE html><html lang="id"><head>
+<title>LaundryKu - Kasir</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.5, user-scalable=yes"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script>
+<script src="laundryku-data.js"></script>
+<script src="js/html2pdf.bundle.min.js"></script>
+<script src="laundryku-receipt.js"></script>
+<script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {"inverse-on-surface": "#F8FAFC", "error": "#DC2626", "secondary": "#0284C7", "on-error": "#ffffff", "on-primary-fixed": "#0B1F3A", "on-secondary-fixed": "#0B1F3A", "outline-variant": "rgba(255, 255, 255, 0.65)", "surface-dim": "#DCEAFE", "primary-fixed-dim": "#BFDBFE", "surface": "#EFF6FF", "on-tertiary-fixed-variant": "#065F46", "on-tertiary-fixed": "#064E3B", "tertiary-fixed-dim": "#A7F3D0", "surface-variant": "#E0EEFF", "error-container": "#FEE2E2", "background": "#EEF5FF", "on-tertiary-container": "#064E3B", "surface-container-lowest": "rgba(255, 255, 255, 0.72)", "inverse-primary": "#38BDF8", "primary": "#2563EB", "surface-container-highest": "rgba(147, 197, 253, 0.45)", "surface-container-low": "rgba(255, 255, 255, 0.48)", "primary-container": "#1D4ED8", "primary-fixed": "#DBEAFE", "on-secondary-container": "#ffffff", "on-primary-container": "#ffffff", "on-surface": "#0B1F3A", "on-secondary-fixed-variant": "#0369A1", "tertiary-container": "#D1FAE5", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "outline": "#64748B", "on-primary-fixed-variant": "#1E40AF", "inverse-surface": "#0B1F3A", "secondary-fixed-dim": "#BAE6FD", "surface-container-high": "rgba(191, 219, 254, 0.52)", "on-surface-variant": "#475569", "on-primary": "#ffffff", "on-error-container": "#991B1B", "tertiary": "#059669", "secondary-container": "#2563EB", "tertiary-fixed": "#D1FAE5", "on-background": "#0B1F3A", "secondary-fixed": "#E0F2FE", "surface-container": "rgba(219, 234, 254, 0.55)", "surface-tint": "#2563EB", "surface-bright": "#ffffff"},
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "gutter": "1.5rem",
+          "margin-mobile": "1rem",
+          "gutter-mobile": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "30px",
+            {
+              "lineHeight": "38px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script><link rel="stylesheet" href="laundryku-theme.css"/>
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg"/>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3"><img src="logo-icon.svg" alt="LaundryKu" class="w-10 h-10 object-contain rounded-xl shadow-sm"><div><div class="font-headline-sm text-headline-sm text-on-surface leading-tight">LaundryKu</div><span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Kasir Meja Depan</span></div></div><div class="px-3 py-2 rounded-lg bg-surface-container flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">store</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Penugasan Kasir</span><span class="font-label-md text-label-md text-on-surface font-semibold">Outlet Melati Pusat</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="dashboard-kasir" href="kasir.html"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span class="font-label-lg text-label-lg">Dashboard Kasir</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="konfirmasi-pembayaran" href="kasir-bayar.html"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-label-lg text-label-lg">Konfirmasi Bayar</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="riwayat-pembayaran" href="kasir.html"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Riwayat Transaksi</span></a></nav></div><div class="pt-4"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="keluar-logout" href="login-staf.html"><span class="material-symbols-outlined text-[20px]">logout</span><span class="font-label-lg text-label-lg font-semibold">Keluar (Logout)</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-8 flex items-center justify-between"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span>Shift Pagi Aktif</span></div><div class="hidden md:flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">schedule</span><span>08:00 - 16:00 WIB</span></div></div><div class="flex items-center gap-4"><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><div class="h-6 w-px bg-surface-container-highest"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="font-label-md text-label-md text-on-surface font-bold leading-tight">Siti Nurhaliza</span><span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">KASIR OUTLET</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full px-8 py-8 flex flex-col gap-8 max-w-[1400px] mx-auto">
+<!-- Top Greeting & Operational Metadata Bar -->
+<div class="relative overflow-hidden bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary/5 rounded-full pointer-events-none blur-2xl"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex flex-wrap items-center gap-3">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+            Terminal Kasir Siap Melayani
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+            <span id="kasirDateText">Hari Ini</span>
+          </span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface">
+          Selamat Bertugas, Siti Rahmawati
+        </div>
+<div class="flex flex-wrap items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+<span class="font-semibold text-primary">Kasir Meja Depan</span>
+<span>•</span>
+<span>Outlet Melati Pusat</span>
+<span>•</span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span>
+            Shift Pagi (07:00 - 15:00 WIB)
+          </span>
+</div>
+</div>
+<div class="flex items-center gap-3 relative z-10 self-start lg:self-center">
+<button class="group flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all shadow-sm" id="btnRefresh" onclick="refreshData()" type="button">
+
+<span>Refresh Transaksi</span>
+</button>
+<div class="px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-sm">
+
+<span>POS Terminal #01</span>
+</div>
+</div>
+</div>
+<!-- Quick Stats Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- Waiting Verification Card (Priority Alert) -->
+<div class="relative bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden">
+<div class="absolute -right-3 -top-3 w-20 h-20 bg-error-container/40 rounded-full blur-xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Menunggu Konfirmasi</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/60 text-error font-label-sm text-label-sm font-semibold animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              Butuh Verifikasi Kasir
+            </span>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="stat-waiting-count">0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Transaksi</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-error font-bold" id="stat-waiting-amount">Rp 0</span>
+<div class="w-8 h-8 rounded-lg bg-error-container/50 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">priority_high</span>
+</div>
+</div>
+</div>
+<!-- Confirmed Today -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Terkonfirmasi Hari Ini</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              Sukses Lunas
+            </span>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="stat-confirmed-count">0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Transaksi</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold" id="stat-confirmed-amount">Rp 0</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/15 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">done_all</span>
+</div>
+</div>
+</div>
+<!-- QRIS / Midtrans Online -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">QRIS Terverifikasi</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">cloud_sync</span>
+              Midtrans Digital
+            </span>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="stat-qris-count">0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Transaksi</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="stat-qris-amount">Rp 0</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</div>
+</div>
+</div>
+<!-- Cash in Drawer -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Tunai di Laci Kasir</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+              Siap Setor
+            </span>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="stat-cash-count">0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Transaksi</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="stat-cash-amount">Rp 0</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+</div>
+</div>
+<!-- KARTU REKAP HASIL KESELURUHAN TRANSAKSI KASIR -->
+<div class="bg-gradient-to-br from-[#EFF6FF] to-[#EFF6FF] border border-[#BFDBFE] rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col gap-5">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#BFDBFE] pb-5">
+    <div class="flex items-center gap-3.5">
+      <div class="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shadow-md">
+        <span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
+      </div>
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-1">
+          <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          <span>Buku Kas &amp; Ledger POS Kasir</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0B1F3A]">Hasil Keseluruhan Transaksi Kasir</h2>
+        <p class="text-xs sm:text-sm text-[#475569]">Akumulasi seluruh transaksi laundry, perolehan omset lunas, dan piutang tertunda.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button type="button" onclick="printOverallSummary()" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">print</span>
+        <span>Cetak Laporan Keseluruhan</span>
+      </button>
+      <button type="button" onclick="exportTransactionCSV()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#DBEAFE] text-[#2563EB] font-bold text-xs border border-[#BFDBFE] flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">download</span>
+        <span>Ekspor CSV</span>
+      </button>
+      <button type="button" onclick="refreshData()" class="p-2.5 rounded-xl bg-white hover:bg-surface-container text-[#475569] border border-[#BFDBFE] shadow-xs transition-all" title="Sinkron Ulang Data">
+        <span class="material-symbols-outlined text-[18px]">sync</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Grid 4 Pilar Keuangan Utama -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="p-4 rounded-2xl bg-white border border-[#BFDBFE] shadow-xs flex flex-col justify-between">
+      <span class="text-xs font-semibold text-[#475569] uppercase tracking-wider">Total Nilai Transaksi</span>
+      <div class="mt-2">
+        <span class="text-2xl font-black text-[#0B1F3A]" id="overallTotalRevenue">Rp 0</span>
+        <span class="text-xs text-[#475569] block mt-0.5" id="overallTotalOrders">0 Pesanan Terdaftar</span>
+      </div>
+      <div class="mt-3 pt-2 border-t border-[#f0e7dc] flex items-center justify-between text-[11px] text-[#475569]">
+        <span>Rata-rata/Tiket:</span>
+        <strong class="text-[#0B1F3A]" id="overallAvgTicket">Rp 0</strong>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-white border border-emerald-200 shadow-xs flex flex-col justify-between">
+      <span class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Penerimaan Kas Lunas</span>
+      <div class="mt-2">
+        <span class="text-2xl font-black text-emerald-700" id="overallPaidRevenue">Rp 0</span>
+        <span class="text-xs text-emerald-600 block mt-0.5" id="overallPaidOrders">0 Transaksi Sukses</span>
+      </div>
+      <div class="mt-3 pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] text-emerald-700">
+        <span>Tingkat Pelunasan:</span>
+        <strong id="overallPaidPercent">0%</strong>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-xs flex flex-col justify-between">
+      <span class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Menunggu Pelunasan (Piutang)</span>
+      <div class="mt-2">
+        <span class="text-2xl font-black text-amber-700" id="overallUnpaidRevenue">Rp 0</span>
+        <span class="text-xs text-amber-600 block mt-0.5" id="overallUnpaidOrders">0 Pesanan Belum Bayar</span>
+      </div>
+      <div class="mt-3 pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-amber-700">
+        <span>Sisa Tagihan:</span>
+        <strong id="overallUnpaidPercent">0%</strong>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-white border border-[#BFDBFE] shadow-xs flex flex-col justify-between">
+      <span class="text-xs font-semibold text-[#475569] uppercase tracking-wider">Sebaran Metode Pembayaran</span>
+      <div class="mt-1 space-y-1 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-[#475569] flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#2563EB]"></span> QRIS Midtrans</span>
+          <strong class="text-[#0B1F3A]" id="overallQrisSplit">0 (Rp 0)</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#475569] flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Tunai Kasir</span>
+          <strong class="text-[#0B1F3A]" id="overallCashSplit">0 (Rp 0)</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#475569] flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-600"></span> COD Kurir</span>
+          <strong class="text-[#0B1F3A]" id="overallCodSplit">0 (Rp 0)</strong>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-[#f0e7dc] text-[11px] text-[#475569] flex items-center justify-between">
+        <span>Kasir Bertugas:</span>
+        <strong class="text-[#2563EB]">Siti Rahmawati</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SECTION: Priority Payment Confirmation Queue -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-6 sm:p-7 flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-error-container/60 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pending_actions</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Daftar Pembayaran Menunggu Konfirmasi</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pesanan telah selesai ditimbang admin / siap bayar oleh kasir meja depan</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+<input class="h-10 pl-9 pr-4 rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:ring-2 focus:ring-primary w-56 transition-all" id="searchWaitingInput" placeholder="Cari Kode / Pelanggan..." type="text">
+</div>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md font-semibold" id="waiting-badge-count">
+0 Antrean
+</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto rounded-xl">
+<table class="w-full text-left font-body-md text-body-md border-collapse min-w-[980px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3.5 px-4 font-semibold rounded-l-lg">Kode Pesanan</th>
+<th class="py-3.5 px-4 font-semibold">Waktu Masuk</th>
+<th class="py-3.5 px-4 font-semibold">Pelanggan</th>
+<th class="py-3.5 px-4 font-semibold">Layanan &amp; Berat</th>
+<th class="py-3.5 px-4 font-semibold">Metode Bayar</th>
+<th class="py-3.5 px-4 font-semibold">Total Tagihan</th>
+<th class="py-3.5 px-4 font-semibold">Status / Mutasi</th>
+<th class="py-3.5 px-4 font-semibold text-center rounded-r-lg">Aksi Kasir</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-on-surface font-body-sm text-body-sm" id="waiting-payments-tbody">
+  <!-- Dynamic rows inserted by JavaScript -->
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Menampilkan 4 dari 7 transaksi prioritas</span>
+<button class="text-primary hover:underline font-label-md text-label-md font-semibold flex items-center gap-1" type="button">
+          Lihat Semua Antrean
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- SECTION 2: Today's Confirmed Payments History (Receipts & Logs) -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-6 sm:p-7 flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/15 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Riwayat Pembayaran Terbaru Hari Ini (Lunas)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Arsip pembayaran yang telah berhasil diverifikasi oleh kasir &amp; struk tercetak</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all flex items-center gap-2" onclick="exportDailySummary()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Rekap Kas Shift Ini</span>
+</button>
+</div>
+</div>
+<!-- Verified Table -->
+
+<div class="overflow-x-auto rounded-xl">
+<table class="w-full text-left font-body-md text-body-md border-collapse min-w-[980px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3 px-4 font-semibold rounded-l-lg">No. Resi Kasir</th>
+<th class="py-3 px-4 font-semibold">Kode Pesanan</th>
+<th class="py-3 px-4 font-semibold">Waktu Lunas</th>
+<th class="py-3 px-4 font-semibold">Pelanggan</th>
+<th class="py-3 px-4 font-semibold">Metode</th>
+<th class="py-3 px-4 font-semibold">Total Tagihan</th>
+<th class="py-3 px-4 font-semibold">Kasir Verifikator</th>
+<th class="py-3 px-4 font-semibold">Status</th>
+<th class="py-3 px-4 font-semibold text-center rounded-r-lg">Struk</th>
+</tr>
+</thead>
+<tbody id="confirmed-payments-tbody" class="divide-y divide-surface-container text-on-surface font-body-sm text-body-sm">
+<!-- Dynamic verified rows -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE MODAL: Konfirmasi Pembayaran Kasir -->
+<div class="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-inverse-surface/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-4 hidden" id="paymentModal" onclick="if(event.target===this) closeConfirmationModal()">
+<div class="relative w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-2xl p-5 sm:p-8 flex flex-col gap-5 mx-auto my-auto max-h-[85vh] overflow-y-auto overscroll-contain">
+<!-- Modal Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Konfirmasi Pelunasan Kasir</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Verifikasi uang masuk dan cetak bukti pembayaran</div>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all" onclick="closeConfirmationModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Order Summary Card inside Modal -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase font-semibold">Kode Pesanan</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="modalOrderCode">#LK-202505-0912</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Nama Pelanggan</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface" id="modalCustomerName">Siti Rahmawati</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rincian Paket &amp; Berat</span>
+<span class="font-body-sm text-body-sm text-on-surface" id="modalServiceDetail">Cuci Setrika 5.2 kg @ Rp 9.000</span>
+</div>
+<div class="h-px bg-surface-container-high my-1"></div>
+<div class="flex flex-col gap-1.5 text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Subtotal Cucian</span>
+<span id="modalSubtotal">Rp 46.800</span>
+</div>
+<div class="flex items-center justify-between text-error">
+<span>Diskon Member / Promo</span>
+<span>- Rp 4.500</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Biaya Layanan Antar-Jemput</span>
+<span>Rp 5.000</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Total Akhir Tagihan:</span>
+<span class="font-headline-md text-headline-md font-bold text-primary" id="modalFinalAmount">Rp 47.300</span>
+</div>
+</div>
+<!-- Verification Choice Radio Group -->
+<div class="flex flex-col gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase font-semibold">Pilih Jalur Verifikasi Masuk</span>
+<div class="grid grid-cols-2 gap-3">
+<label class="cursor-pointer flex flex-col p-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary">
+<input checked="" class="sr-only" name="payment_channel" onchange="toggleCashInput(true)" type="radio" value="CASH">
+<span class="flex items-center gap-2 font-label-lg text-label-lg font-semibold">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+              Uang Tunai (Cash)
+            </span>
+<span class="text-[11px] opacity-80 mt-1">Diterima di kasir meja depan</span>
+</label>
+<label class="cursor-pointer flex flex-col p-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary">
+<input class="sr-only" name="payment_channel" onchange="toggleCashInput(false)" type="radio" value="QRIS">
+<span class="flex items-center gap-2 font-label-lg text-label-lg font-semibold">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+              QRIS / Midtrans
+            </span>
+<span class="text-[11px] opacity-80 mt-1">Settlement mutasi digital</span>
+</label>
+</div>
+</div>
+<!-- Form Inputs: Cash Received & Change Calculation -->
+<div class="flex flex-col gap-3" id="cashFieldsContainer">
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Uang Diterima (Rp)</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary w-full" id="cashReceivedInput" oninput="calculateChange()" type="number" value="50000">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Uang Kembalian</label>
+<div class="h-10 px-3 rounded-lg bg-tertiary-container/15 text-tertiary font-headline-sm text-headline-sm flex items-center font-bold" id="cashChangeDisplay">
+              Rp 2.700
+            </div>
+</div>
+</div>
+</div>
+<!-- Verification Reference / Notes -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Catatan Kasir / Ref ID (Opsional)</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm outline-none focus:ring-2 focus:ring-primary w-full" id="modalPaymentNote" placeholder="Contoh: Uang tunai pecahan Rp 50.000 pas / QRIS TRX-99210" type="text">
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg font-semibold transition-all" onclick="closeConfirmationModal()" type="button">
+          Batal
+        </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-md transition-all flex items-center gap-2" onclick="submitConfirmPayment()" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Konfirmasi &amp; Cetak Struk</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Behaviors -->
+<script>
+  let activeBillAmount = 0;
+  let currentActiveResi = '';
+  let currentPaymentMethod = 'Tunai';
+
+  window.addEventListener('laundryku:synced', () => renderKasirData());
+  document.addEventListener('DOMContentLoaded', function() {
+    renderKasirData();
+    
+    const searchInput = document.getElementById('searchWaitingInput') || document.getElementById('searchOrderInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        renderKasirData(e.target.value.trim().toLowerCase());
+      });
+    }
+
+    const cashInput = document.getElementById('cashReceivedInput');
+    if (cashInput) {
+      cashInput.addEventListener('input', calculateChange);
+    }
+  });
+
+  function renderKasirData(keyword = '') {
+    const orders = LaundryKu.getOrders();
+    const summary = LaundryKu.getTransactionSummary();
+
+    const waitingTbody = document.getElementById('waiting-payments-tbody');
+    const confirmedTbody = document.getElementById('confirmed-payments-tbody');
+
+    // Filter orders
+    let unpaidOrders = orders.filter(o => o.paymentStatus !== 'Lunas');
+    let paidOrders = orders.filter(o => o.paymentStatus === 'Lunas');
+
+    if (keyword) {
+      unpaidOrders = unpaidOrders.filter(o => 
+        (o.resi && o.resi.toLowerCase().includes(keyword)) ||
+        (o.customerName && o.customerName.toLowerCase().includes(keyword)) ||
+        (o.customerPhone && o.customerPhone.toLowerCase().includes(keyword)) ||
+        (o.phone && o.phone.toLowerCase().includes(keyword))
+      );
+      paidOrders = paidOrders.filter(o => 
+        (o.resi && o.resi.toLowerCase().includes(keyword)) ||
+        (o.customerName && o.customerName.toLowerCase().includes(keyword))
+      );
+    }
+
+    // 1. Update 4 Top KPI Cards
+    const elWaitCount = document.getElementById('stat-waiting-count');
+    if (elWaitCount) elWaitCount.innerText = summary.unpaidCount;
+
+    const elWaitAmount = document.getElementById('stat-waiting-amount');
+    if (elWaitAmount) elWaitAmount.innerText = 'Rp ' + summary.unpaidAmount.toLocaleString('id-ID');
+
+    const elConfCount = document.getElementById('stat-confirmed-count');
+    if (elConfCount) elConfCount.innerText = summary.paidCount;
+
+    const elConfAmount = document.getElementById('stat-confirmed-amount');
+    if (elConfAmount) elConfAmount.innerText = 'Rp ' + summary.paidAmount.toLocaleString('id-ID');
+
+    const elQrisCount = document.getElementById('stat-qris-count');
+    if (elQrisCount) elQrisCount.innerText = summary.qrisCount;
+
+    const elQrisAmount = document.getElementById('stat-qris-amount');
+    if (elQrisAmount) elQrisAmount.innerText = 'Rp ' + summary.qrisAmount.toLocaleString('id-ID');
+
+    const elCashCount = document.getElementById('stat-cash-count');
+    if (elCashCount) elCashCount.innerText = summary.cashCount;
+
+    const elCashAmount = document.getElementById('stat-cash-amount');
+    if (elCashAmount) elCashAmount.innerText = 'Rp ' + summary.cashAmount.toLocaleString('id-ID');
+
+    const elBadgeWait = document.getElementById('waiting-badge-count');
+    if (elBadgeWait) elBadgeWait.innerText = unpaidOrders.length + ' Antrean';
+
+    // 2. Update Rekap Keseluruhan Hasil Transaksi Section
+    const elRev = document.getElementById('overallTotalRevenue');
+    if (elRev) elRev.innerText = 'Rp ' + summary.totalRevenue.toLocaleString('id-ID');
+
+    const elOrd = document.getElementById('overallTotalOrders');
+    if (elOrd) elOrd.innerText = summary.totalTransactions + ' Pesanan Terdaftar';
+
+    const elAvg = document.getElementById('overallAvgTicket');
+    if (elAvg) elAvg.innerText = 'Rp ' + summary.averageTicket.toLocaleString('id-ID');
+
+    const elPaidRev = document.getElementById('overallPaidRevenue');
+    if (elPaidRev) elPaidRev.innerText = 'Rp ' + summary.paidAmount.toLocaleString('id-ID');
+
+    const elPaidOrd = document.getElementById('overallPaidOrders');
+    if (elPaidOrd) elPaidOrd.innerText = summary.paidCount + ' Transaksi Sukses';
+
+    const elPaidPct = document.getElementById('overallPaidPercent');
+    if (elPaidPct) {
+      const pct = summary.totalRevenue > 0 ? Math.round((summary.paidAmount / summary.totalRevenue) * 100) : 0;
+      elPaidPct.innerText = pct + '%';
+    }
+
+    const elUnpaidRev = document.getElementById('overallUnpaidRevenue');
+    if (elUnpaidRev) elUnpaidRev.innerText = 'Rp ' + summary.unpaidAmount.toLocaleString('id-ID');
+
+    const elUnpaidOrd = document.getElementById('overallUnpaidOrders');
+    if (elUnpaidOrd) elUnpaidOrd.innerText = summary.unpaidCount + ' Pesanan Menunggu';
+
+    const elUnpaidPct = document.getElementById('overallUnpaidPercent');
+    if (elUnpaidPct) {
+      const pct = summary.totalRevenue > 0 ? Math.round((summary.unpaidAmount / summary.totalRevenue) * 100) : 0;
+      elUnpaidPct.innerText = pct + '%';
+    }
+
+    const elQrisSplit = document.getElementById('overallQrisSplit');
+    if (elQrisSplit) elQrisSplit.innerText = `${summary.qrisCount} (Rp ${summary.qrisAmount.toLocaleString('id-ID')})`;
+
+    const elCashSplit = document.getElementById('overallCashSplit');
+    if (elCashSplit) elCashSplit.innerText = `${summary.cashCount} (Rp ${summary.cashAmount.toLocaleString('id-ID')})`;
+
+    const elCodSplit = document.getElementById('overallCodSplit');
+    if (elCodSplit) elCodSplit.innerText = `${summary.codCount} (Rp ${summary.codAmount.toLocaleString('id-ID')})`;
+
+    // 3. Render Waiting / Unpaid Table
+    if (waitingTbody) {
+      if (unpaidOrders.length === 0) {
+        waitingTbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[32px] text-tertiary mb-2">task_alt</span>
+              <p class="font-medium">Semua transaksi saat ini sudah lunas terverifikasi.</p>
+            </td>
+          </tr>
+        `;
+      } else {
+        waitingTbody.innerHTML = unpaidOrders.map(order => {
+          const resi = order.resi || ('#LK-' + order.id);
+          const customer = order.customerName || 'Pelanggan';
+          const phone = order.customerPhone || order.phone || '-';
+          const service = order.serviceName || 'Layanan Laundry';
+          const weight = order.actualWeight || order.estWeight || 3.0;
+          const total = order.totalPrice || order.finalAmount || 25000;
+          const method = order.paymentMethod || 'Tunai di Kasir';
+          const isQris = method.toLowerCase().includes('qris');
+          const isCOD = method.toLowerCase().includes('cod');
+
+          const methodBadge = isQris 
+            ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm font-semibold">
+                <span class="material-symbols-outlined text-[14px]">qr_code</span> ${method}
+               </div>`
+            : (isCOD 
+              ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">local_shipping</span> ${method}
+                 </div>`
+              : `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">payments</span> ${method}
+                 </div>`);
+
+          return `
+            <tr class="hover:bg-surface-container-low/50 transition-colors">
+              <td class="py-4 px-4 font-semibold text-primary font-headline-sm">
+                <a href="kasir-bayar.html?resi=${encodeURIComponent(resi)}" class="hover:underline flex items-center gap-1">
+                  <span>${resi}</span>
+                  <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                </a>
+              </td>
+              <td class="py-4 px-4 text-on-surface-variant">
+                <div>${order.createdAt || order.date || 'Hari ini'}</div>
+                <div class="text-[11px] text-outline">Tahap: ${order.status || 'Proses'}</div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="font-semibold text-on-surface">${customer}</div>
+                <div class="text-on-surface-variant flex items-center gap-1 text-[11px]">
+                  <span class="material-symbols-outlined text-[13px]">phone</span> ${phone}
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="font-semibold text-on-surface">${service}</div>
+                <div class="text-primary font-medium">${weight} kg</div>
+              </td>
+              <td class="py-4 px-4">
+                ${methodBadge}
+              </td>
+              <td class="py-4 px-4 font-headline-sm text-on-surface font-bold text-base">
+                Rp ${total.toLocaleString('id-ID')}
+              </td>
+              <td class="py-4 px-4 text-center">
+                <div class="inline-flex items-center justify-center gap-2">
+                  <button class="px-3.5 py-1.5 bg-[#2563EB] text-white hover:bg-[#1D4ED8] font-label-md font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1 cursor-pointer"
+                    onclick="openConfirmationModal('${resi}', '${customer}', '${phone}', '${service}', '${weight} kg', ${total}, '${method}')" type="button">
+                    <span class="material-symbols-outlined text-[16px]">check</span>
+                    Bayar
+                  </button>
+                  <a href="kasir-bayar.html?resi=${encodeURIComponent(resi)}" class="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-[#2563EB] transition-all" title="Buka Kalkulator Kasir Lengkap">
+                    <span class="material-symbols-outlined text-[18px]">calculate</span>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // 4. Render Confirmed / Paid Table
+    if (confirmedTbody) {
+      if (paidOrders.length === 0) {
+        confirmedTbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-6 text-center text-on-surface-variant">Belum ada transaksi pembayaran lunas hari ini.</td>
+          </tr>
+        `;
+      } else {
+        confirmedTbody.innerHTML = paidOrders.map((order, idx) => {
+          const resi = order.resi || ('#LK-' + order.id);
+          const rcpNo = 'RCP-20250524-' + String(idx + 41).padStart(4, '0');
+          const total = order.totalPrice || order.finalAmount || 25000;
+          const method = order.paymentMethod || 'QRIS Midtrans';
+
+          return `
+            <tr class="hover:bg-surface-container-low/40 transition-colors">
+              <td class="py-3.5 px-4 font-mono font-semibold text-on-surface">${rcpNo}</td>
+              <td class="py-3.5 px-4 font-semibold text-primary">
+                <a href="lacak.html?resi=${encodeURIComponent(resi)}" class="hover:underline">${resi}</a>
+              </td>
+              <td class="py-3.5 px-4 text-on-surface-variant">${order.createdAt || 'Hari ini, 09:30'}</td>
+              <td class="py-3.5 px-4 font-semibold text-on-surface">${order.customerName || 'Pelanggan'}</td>
+              <td class="py-3.5 px-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm font-semibold">${method}</span>
+              </td>
+              <td class="py-3.5 px-4 font-bold text-on-surface">Rp ${total.toLocaleString('id-ID')}</td>
+              <td class="py-3.5 px-4 text-on-surface-variant">Siti Rahmawati (Kasir)</td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-label-sm font-bold">
+                  <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Lunas
+                </span>
+              </td>
+              <td class="py-3.5 px-4 text-center">
+                <button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary hover:text-on-surface transition-colors cursor-pointer"
+                  onclick="printReceipt('${rcpNo}', '${order.customerName}', ${total})" title="Cetak Struk Thermal" type="button">
+                  <span class="material-symbols-outlined text-[18px]">print</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+  }
+
+  function openConfirmationModal(code, customer, phone, service, weight, subtotal, method) {
+    currentActiveResi = code;
+    currentPaymentMethod = method;
+    activeBillAmount = parseInt(subtotal, 10) || 0;
+
+    const modalOrderCode = document.getElementById('modalOrderCode');
+    if (modalOrderCode) modalOrderCode.innerText = code;
+
+    const modalCust = document.getElementById('modalCustomerName');
+    if (modalCust) modalCust.innerText = customer + ' (' + phone + ')';
+
+    const modalServ = document.getElementById('modalServiceDetail');
+    if (modalServ) modalServ.innerText = service + ' • ' + weight;
+
+    const modalSub = document.getElementById('modalSubtotal');
+    if (modalSub) modalSub.innerText = 'Rp ' + activeBillAmount.toLocaleString('id-ID');
+
+    const modalFin = document.getElementById('modalFinalAmount');
+    if (modalFin) modalFin.innerText = 'Rp ' + activeBillAmount.toLocaleString('id-ID');
+
+    const cashInput = document.getElementById('cashReceivedInput');
+    if (cashInput) {
+      const rounded = Math.ceil(activeBillAmount / 10000) * 10000;
+      cashInput.value = rounded || activeBillAmount;
+      calculateChange();
+    }
+
+    const noteInput = document.getElementById('modalPaymentNote');
+    if (noteInput) {
+      noteInput.value = method.toLowerCase().includes('qris') ? 'QRIS Midtrans POS Settlement Terverifikasi' : 'Uang tunai fisik diterima di meja kasir';
+    }
+
+    const modal = document.getElementById('paymentModal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeConfirmationModal() {
+    const modal = document.getElementById('paymentModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function calculateChange() {
+    const cashInput = document.getElementById('cashReceivedInput');
+    const received = parseInt(cashInput ? cashInput.value : 0, 10) || 0;
+    const change = received - activeBillAmount;
+    const display = document.getElementById('cashChangeDisplay');
+    if (!display) return;
+
+    if (change < 0) {
+      display.innerText = 'Kurang Rp ' + Math.abs(change).toLocaleString('id-ID');
+      display.className = 'font-headline-sm text-headline-sm font-bold text-error px-3 py-1.5 rounded-lg bg-error-container/40 inline-block';
+    } else {
+      display.innerText = 'Rp ' + change.toLocaleString('id-ID');
+      display.className = 'font-headline-sm text-headline-sm font-bold text-emerald-700 px-3 py-1.5 rounded-lg bg-emerald-100 inline-block';
+    }
+  }
+
+  function toggleCashInput(isCash) {
+    const container = document.getElementById('cashFieldsContainer');
+    const noteInput = document.getElementById('modalPaymentNote');
+    if (container) {
+      if (isCash) {
+        container.classList.remove('hidden');
+        if (noteInput) noteInput.value = 'Uang tunai fisik diterima di meja kasir';
+        currentPaymentMethod = 'Tunai di Kasir';
+      } else {
+        container.classList.add('hidden');
+        if (noteInput) noteInput.value = 'QRIS Settlement terverifikasi otomatis (Midtrans)';
+        currentPaymentMethod = 'QRIS Midtrans';
+      }
+    }
+  }
+
+  function submitConfirmPayment() {
+    if (!currentActiveResi) {
+      alert('Resi transaksi tidak valid!');
+      return;
+    }
+
+    // Persist payment to LaundryKu
+    LaundryKu.updateOrderStatus(currentActiveResi, {
+      paymentStatus: 'Lunas',
+      paymentMethod: currentPaymentMethod
+    });
+
+    closeConfirmationModal();
+    alert('PEMBAYARAN RESMI DIVERIFIKASI!\n\nPesanan: ' + currentActiveResi + '\nStatus: LUNAS\nKasir: Siti Rahmawati\n\nSinyal cetak terkirim ke Thermal Receipt Printer 58mm.');
+    renderKasirData();
+  }
+
+  function printReceipt(receiptNo, customer, total) {
+    const orders = LaundryKu.getOrders();
+    const order = orders.find(o => o.customerName === customer) || orders[0];
+    const resi = order ? order.resi : 'LK-202505-0925';
+    LaundryKuReceipt.openReceiptModal(resi, 'cashier', {
+      rcpNo: receiptNo,
+      cashReceived: total
+    });
+  }
+
+  function printCustomerReceiptFromKasir(resi) {
+    LaundryKuReceipt.openReceiptModal(resi, 'customer');
+  }
+
+  function printOverallSummary() {
+    const summary = LaundryKu.getTransactionSummary();
+    const orders = LaundryKu.getOrders();
+    let text = '=== LAPORAN HASIL KESELURUHAN TRANSAKSI KASIR ===\n';
+    text += 'Outlet: LaundryKu Gerai Melati Pusat\n';
+    text += 'Kasir: Siti Rahmawati\n';
+    text += 'Waktu Cetak: ' + new Date().toLocaleString('id-ID') + '\n';
+    text += '------------------------------------------------\n';
+    text += 'Total Transaksi : ' + summary.totalTransactions + ' pesanan\n';
+    text += 'Total Omset     : Rp ' + summary.totalRevenue.toLocaleString('id-ID') + '\n';
+    text += 'Penerimaan Lunas: Rp ' + summary.paidAmount.toLocaleString('id-ID') + ' (' + summary.paidCount + ' lunas)\n';
+    text += 'Piutang Menunggu: Rp ' + summary.unpaidAmount.toLocaleString('id-ID') + ' (' + summary.unpaidCount + ' tertunda)\n';
+    text += 'Rata-rata/Tiket : Rp ' + summary.averageTicket.toLocaleString('id-ID') + '\n';
+    text += '------------------------------------------------\n';
+    text += 'Rincian Transaksi:\n';
+    orders.forEach((o, i) => {
+      text += `${i+1}. [${o.resi}] ${o.customerName} - Rp ${(o.totalPrice||0).toLocaleString('id-ID')} (${o.paymentStatus}) - ${o.paymentMethod}\n`;
+    });
+    text += '================================================';
+    alert(text);
+  }
+
+  function exportTransactionCSV() {
+    const orders = LaundryKu.getOrders();
+    let csv = 'No,Resi,Pelanggan,Telepon,Layanan,Berat(kg),Total(Rp),Metode,Status\n';
+    orders.forEach((o, i) => {
+      csv += `${i+1},"${o.resi}","${o.customerName}","${o.customerPhone||o.phone}","${o.serviceName}",${o.actualWeight||o.estWeight},${o.totalPrice},"${o.paymentMethod}","${o.paymentStatus}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'Laporan_Keseluruhan_Transaksi_LaundryKu_' + new Date().toISOString().slice(0,10) + '.csv';
+    link.click();
+  }
+
+  function refreshData() {
+    renderKasirData();
+    alert('Data transaksi kasir berhasil disinkronisasi ulang dengan database!');
+  }
+</script>
+</div></main></div>
+
+<script>
+(function() {
+  const d = new Date();
+  const days = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  const months = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  const el = document.getElementById("kasirDateText");
+  if (el) el.textContent = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+})();
+</script></body></html>
+

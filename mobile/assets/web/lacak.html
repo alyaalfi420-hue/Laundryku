@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.5, user-scalable=yes"><meta content="web_standard" name="shell-type"/><title>LaundryKu - Lacak Pesanan</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="laundryku-theme.css"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script src="laundryku-data.js"></script>
+<script src="js/html2pdf.bundle.min.js"></script>
+<script src="laundryku-receipt.js"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {"inverse-on-surface": "#F8FAFC", "error": "#DC2626", "secondary": "#0284C7", "on-error": "#ffffff", "on-primary-fixed": "#0B1F3A", "on-secondary-fixed": "#0B1F3A", "outline-variant": "rgba(255, 255, 255, 0.65)", "surface-dim": "#DCEAFE", "primary-fixed-dim": "#BFDBFE", "surface": "#EFF6FF", "on-tertiary-fixed-variant": "#065F46", "on-tertiary-fixed": "#064E3B", "tertiary-fixed-dim": "#A7F3D0", "surface-variant": "#E0EEFF", "error-container": "#FEE2E2", "background": "#EEF5FF", "on-tertiary-container": "#064E3B", "surface-container-lowest": "rgba(255, 255, 255, 0.72)", "inverse-primary": "#38BDF8", "primary": "#2563EB", "surface-container-highest": "rgba(147, 197, 253, 0.45)", "surface-container-low": "rgba(255, 255, 255, 0.48)", "primary-container": "#1D4ED8", "primary-fixed": "#DBEAFE", "on-secondary-container": "#ffffff", "on-primary-container": "#ffffff", "on-surface": "#0B1F3A", "on-secondary-fixed-variant": "#0369A1", "tertiary-container": "#D1FAE5", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "outline": "#64748B", "on-primary-fixed-variant": "#1E40AF", "inverse-surface": "#0B1F3A", "secondary-fixed-dim": "#BAE6FD", "surface-container-high": "rgba(191, 219, 254, 0.52)", "on-surface-variant": "#475569", "on-primary": "#ffffff", "on-error-container": "#991B1B", "tertiary": "#059669", "secondary-container": "#2563EB", "tertiary-fixed": "#D1FAE5", "on-background": "#0B1F3A", "secondary-fixed": "#E0F2FE", "surface-container": "rgba(219, 234, 254, 0.55)", "surface-tint": "#2563EB", "surface-bright": "#ffffff"},
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "margin-mobile": "1rem",
+        "margin": "2rem",
+        "gutter-mobile": "1rem",
+        "space-md": "1rem",
+        "gutter": "1.5rem",
+        "space-sm": "0.5rem",
+        "space-lg": "1.5rem",
+        "space-xs": "0.25rem",
+        "space-xl": "2.5rem"
+      },
+      "fontFamily": {
+        "body-sm": ["Inter"],
+        "headline-lg": ["Plus Jakarta Sans"],
+        "headline-md": ["Plus Jakarta Sans"],
+        "body-md": ["Inter"],
+        "headline-sm": ["Plus Jakarta Sans"],
+        "label-md": ["Inter"],
+        "label-lg": ["Inter"],
+        "label-sm": ["Inter"],
+        "headline-lg-mobile": ["Plus Jakarta Sans"],
+        "body-lg": ["Inter"],
+        "headline-xl-mobile": ["Plus Jakarta Sans"],
+        "headline-xl": ["Plus Jakarta Sans"]
+      },
+      "fontSize": {
+        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+        "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+        "headline-xl-mobile": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+      }
+    }
+  }
+}</script><link rel="icon" type="image/svg+xml" href="logo-icon.svg"/>
+  <!-- Leaflet Interactive Maps (Local First) -->
+  <link rel="stylesheet" href="leaflet/leaflet.css" />
+  <script src="leaflet/leaflet.js"></script>
+</head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="beranda" href="index.html"><img src="logo.svg" alt="LaundryKu" class="h-10 w-auto object-contain"></a><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="text-primary font-label-lg font-semibold bg-surface-container-low px-space-sm py-space-xs rounded-lg"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="beranda" href="index.html">Beranda</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="layanan" href="index.html#layanan">Layanan</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="cara-kerja" href="index.html#cara-kerja">Cara Kerja</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="promo" href="index.html#promo">Promo</a><a aria-current="page" class="transition-colors text-primary font-label-lg font-semibold bg-surface-container-low px-space-sm py-space-xs rounded-lg" data-path="lacak-pesanan" href="lacak.html">Lacak Pesanan</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="riwayat-pesanan" href="riwayat.html">Riwayat Pesanan</a></nav></div><div class="flex items-center gap-space-sm"><a class="hidden sm:inline-flex items-center font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface bg-surface-container-low hover:bg-surface-container-high px-space-sm py-1.5 rounded-lg transition-colors" data-path="masuk-staf" href="login-staf.html">Masuk Staf</a><a class="hidden md:inline-flex items-center font-label-lg text-label-lg text-secondary bg-surface-container-low hover:bg-surface-container px-space-md py-2 rounded-lg transition-colors" data-path="lacak-pesanan" href="lacak.html">Lacak Pesanan</a><a class="inline-flex items-center justify-center font-label-lg text-label-lg text-on-primary bg-primary-container hover:bg-primary px-space-md py-2.5 rounded-lg shadow-sm transition-all" data-path="pesan-laundry" href="pesan.html">Pesan Laundry</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Utility Context & Search Bar Area -->
+<section class="relative w-full bg-surface-container-low/70 py-10 px-margin overflow-hidden">
+<!-- Subtle Ambient Backdrop Highlights (no global bleed) -->
+<div class="absolute -top-24 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-20 left-12 w-80 h-80 bg-secondary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto flex flex-col items-center relative z-10">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold mb-3">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Sistem Pelacakan Real-Time
+      </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface text-center mb-2">Pantau Status Cucian Anda</h1>
+<p class="font-body-md text-body-md text-on-surface-variant text-center max-w-xl mb-8">
+        Ketahui setiap tahapan perawatan pakaian mulai dari timbangan aktual, proses pencucian higienis, hingga pergerakan kurir pengantar.
+      </p>
+<!-- Search Card Input Component -->
+<div class="w-full max-w-2xl bg-surface-container-lowest p-2.5 rounded-xl shadow-md">
+<form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2" id="trackForm">
+<div class="flex items-center gap-2.5 flex-1 px-3 py-2 bg-surface rounded-lg">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent font-headline-sm text-headline-sm text-on-surface focus:outline-none placeholder:text-outline font-medium" id="orderInput" placeholder="Contoh: LK-202505-0891" type="text" value="LK-202505-0891"/>
+<button class="text-outline hover:text-on-surface transition-colors" onclick="clearInput()" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<button class="px-6 py-3 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 font-semibold" type="submit">
+<span>Lacak Pesanan</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-3 mt-3 text-on-surface-variant font-body-sm text-body-sm">
+<span>Format kode: <strong class="text-primary font-mono font-medium">LK-YYYYMM-XXXX</strong></span>
+<span>•</span>
+<button class="hover:text-primary underline transition-colors" onclick="quickFill('LK-202505-0891')" type="button">Muat contoh #LK-202505-0891</button>
+<span>•</span>
+<span class="flex items-center gap-1 text-tertiary font-medium">
+<span class="material-symbols-outlined text-[15px]">verified</span> Terenkripsi aman
+        </span>
+</div>
+</div>
+</section>
+<!-- Main Tracking Intelligence Grid -->
+<section class="max-w-7xl mx-auto w-full px-margin py-8" id="trackingMainSection">
+<!-- Not Found Notice -->
+<div id="trackNotFoundNotice" class="hidden bg-surface-container-lowest rounded-2xl p-8 text-center mb-8 shadow-sm border border-outline-variant/30">
+  <div class="w-16 h-16 rounded-full bg-error-container text-on-error-container flex items-center justify-center mx-auto mb-3">
+    <span class="material-symbols-outlined text-[32px]">search_off</span>
+  </div>
+  <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Nomor Resi Tidak Ditemukan</h3>
+  <p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mt-1" id="notFoundMsg">
+    Pesanan dengan nomor resi tersebut tidak terdaftar. Pastikan format nomor resi benar (contoh: LK-202505-0891).
+  </p>
+  <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+    <button type="button" onclick="quickFill('LK-202505-0891')" class="px-4 py-2 bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-sm">
+      Coba Contoh: LK-202505-0891
+    </button>
+    <a href="pesan.html" class="px-4 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-xl font-label-md text-label-md">
+      Buat Pesanan Baru
+    </a>
+  </div>
+</div>
+
+<div id="trackingContentWrapper">
+<!-- Primary Order Banner Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex flex-col sm:flex-row sm:items-center gap-5">
+<div class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[32px]">local_laundry_service</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2.5 mb-1">
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold" id="trackOrderResi">LK-202505-0891</span>
+<!-- Live Badge -->
+<span id="trackOrderStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span id="trackOrderStatusText">Sedang Dicuci &amp; Diproses</span>
+</span>
+<span id="trackOrderDeliveryType" class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+Layanan Reguler
+</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body-md text-body-md text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">person</span> <span id="trackOrderCustomer">Budi Santoso</span></span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">event</span> <span id="trackOrderDate"><span id="lacakDateDisplay">Hari Ini</span></span></span>
+<span>•</span>
+<span class="flex items-center gap-1 text-primary font-medium"><span class="material-symbols-outlined text-[16px]">iron</span> <span id="trackOrderService">Cuci &amp; Setrika Uap</span></span>
+</div>
+</div>
+</div>
+<!-- Estimated Delivery Pill -->
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl shrink-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Estimasi Siap Antar</p>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold" id="trackEstTime">25 Mei 2025 • 17:00 WIB</p>
+</div>
+</div>
+</div>
+<!-- Stepper / Visual Timeline Status Laundry (Section 5.3) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 lg:p-8 shadow-sm mb-8 overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-8">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Tahap Perjalanan Cucian</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pembaruan otomatis dari sistem barcode tag LaundryKu di outlet</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span id="trackStagesCompletedText" class="font-label-sm text-label-sm text-tertiary font-semibold">3 dari 7 Tahap Selesai</span>
+</div>
+</div>
+<!-- Horizontal Stepper for Desktop, Adaptive Flow for Mobile -->
+<div class="relative w-full">
+<!-- Background Track Line -->
+<div class="hidden lg:block absolute top-6 left-8 right-8 h-1 bg-surface-container -z-0"></div>
+<!-- Active Progress Fill -->
+<div id="trackProgressFill" class="hidden lg:block absolute top-6 left-8 w-[46%] h-1 bg-primary-container -z-0 transition-all duration-700"></div>
+<div id="trackStepperGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-6 lg:gap-2 relative z-10">
+<!-- Step 1: Pesanan Diterima (Complete) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 group">
+<div class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm shrink-0 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Pesanan Diterima</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 Mei, 09:15</p>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-tertiary font-medium">Order Masuk</span>
+</div>
+</div>
+<!-- Step 2: Penjemputan Kurir (Complete) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 group">
+<div class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm shrink-0 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Penjemputan Kurir</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 Mei, 10:30</p>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-tertiary font-medium">Diambil dari lokasi</span>
+</div>
+</div>
+<!-- Step 3: Ditimbang Staf (Complete) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 group">
+<div class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm shrink-0 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[20px]">scale</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Ditimbang Staf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 Mei, 11:00</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-primary font-bold">Aktual: 5.2 kg</span>
+</div>
+</div>
+<!-- Step 4: Dicuci & Dikeringkan (IN PROGRESS) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 group">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md ring-4 ring-primary-fixed shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-[22px]">water_drop</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-primary font-bold">Dicuci &amp; Kering</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 Mei, 13:00</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">Sedang Berjalan</span>
+</div>
+</div>
+<!-- Step 5: Setrika & Packing Rapi (Pending) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">iron</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Setrika &amp; Packing</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tahap Berikutnya</p>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-outline">Standar Higienis</span>
+</div>
+</div>
+<!-- Step 6: Pengantaran Kurir (Pending) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Pengantaran Kurir</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Menunggu Proses</p>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-outline">Siap Diantar</span>
+</div>
+</div>
+<!-- Step 7: Selesai & Lunas (Pending) -->
+<div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Selesai &amp; Lunas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Final</p>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-outline">Serah Terima</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stage Detail Strip -->
+<div class="mt-8 pt-6 bg-surface-container-low rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-surface-container-lowest text-primary">
+<span class="material-symbols-outlined">info</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Pakaian Anda dicuci terpisah dengan deterjen anti-bakteri dan pewangi premium <span class="font-semibold text-on-surface">Ocean Breeze</span>. Tidak dicampur pelanggan lain.
+          </p>
+</div>
+<button class="text-primary hover:text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold flex items-center gap-1 shrink-0" type="button">
+<span>Lihat Foto Timbangan</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Asymmetrical 2-Column Split: Payment Panel & Live Courier Dispatch -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Panel Tagihan & Pembayaran (5 Kolom di Desktop) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4 mb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Rincian Tagihan</h3>
+</div>
+<span id="trackBillPaymentBadge" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Menunggu Pelunasan
+            </span>
+</div>
+<!-- Price Calculation Rows -->
+<div class="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium" id="trackBillServiceTitle">Cuci &amp; Setrika Kiloan</span>
+<span class="font-body-sm text-body-sm text-outline" id="trackBillServiceFormula">Berat Aktual: 5.2 kg Ã— Rp 9.000</span>
+</div>
+<span class="font-medium text-on-surface" id="trackBillSubtotal">Rp 46.800</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium" id="trackBillDeliveryTitle">Ongkos Antar Jemput</span>
+<span class="font-body-sm text-body-sm text-outline" id="trackBillDeliveryDesc">Layanan Antar-Jemput</span>
+</div>
+<span class="font-medium text-on-surface" id="trackBillDeliveryFee">Rp 5.000</span>
+</div>
+<div class="flex items-center justify-between py-1 text-tertiary" id="trackBillDiscountRow">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">sell</span>
+<span class="font-medium" id="trackBillDiscountCode">Voucher DISKON</span>
+</div>
+<span class="font-semibold" id="trackBillDiscountVal">-Rp 4.500</span>
+</div>
+<!-- Total Block -->
+<div class="mt-3 pt-4 bg-surface-container-low rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Total Akhir Tagihan</p>
+<p class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight" id="trackBillTotal">Rp 47.300</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container font-label-sm text-label-sm text-secondary font-medium">
+                  PPN 11% Termasuk
+                </span>
+</div>
+</div>
+</div>
+<!-- Payment Options CTA Section -->
+<div class="mt-6 flex flex-col gap-3">
+<!-- Midtrans Payment Action -->
+<button class="w-full py-3.5 px-4 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-md transition-all flex items-center justify-center gap-2 group" id="payOnlineBtn" onclick="triggerPaymentModal()">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Bayar Online Sekarang (QRIS / GoPay / VA)</span>
+</button>
+<!-- Cash On Delivery Alternative -->
+<button class="w-full py-3 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg font-medium transition-colors flex items-center justify-center gap-2" id="payCodBtn" onclick="selectCod()">
+<span class="material-symbols-outlined text-[18px] text-outline">payments</span>
+<span>Bayar Tunai ke Kurir saat Pengantaran</span>
+</button>
+<!-- Print Customer Receipt PDF Button -->
+<button type="button" onclick="printCurrentOrderReceipt()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-[#DBEAFE] text-[#2563EB] font-label-lg text-sm font-bold border border-[#2563EB]/30 shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer mt-1">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Cetak / Unduh Struk Pelanggan (PDF)</span>
+</button>
+</div>
+<!-- Midtrans Sandbox Trust Note -->
+<div class="mt-4 p-3 rounded-lg bg-surface flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">lock</span>
+<div class="text-on-surface-variant font-body-sm text-body-sm leading-tight">
+<strong class="text-on-surface">Simulasi Midtrans Sandbox Aman:</strong> Pembayaran terverifikasi otomatis dalam 5 detik tanpa perlu upload struk transfer manual.
+            </div>
+</div>
+</div>
+<!-- Garansi & Layanan Pelanggan Mini Card -->
+<div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-tertiary shadow-sm">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Garansi Cuci Bersih 100%</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kurang wangi atau ada noda? Kami cuci ulang gratis.</p>
+</div>
+</div>
+<a class="px-3 py-1.5 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-primary hover:text-on-primary transition-all shrink-0" data-path="bantuan-chatbot" href="lacak.html">
+            Klaim
+          </a>
+</div>
+</div>
+<!-- Pelacakan Antar-Jemput & Posisi Kurir (GPS) (7 Kolom di Desktop) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Pelacakan Antar-Jemput Live</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Posisi armada kurir ekspres LaundryKu</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Lokasi diperbarui 2 menit yang lalu</span>
+</div>
+</div>
+<!-- Interactive GPS Map Visualization Container -->
+<div class="flex flex-col gap-3">
+  <!-- Controls bar above map -->
+  <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-surface-container-low border border-outline-variant text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+      <span id="mapGpsStatusText" class="font-semibold text-on-surface">Mendeteksi koordinat lokasi GPS Anda...</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="requestLiveGPS()" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-semibold flex items-center gap-1 shadow-xs transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">my_location</span>
+        <span>Lokasi Saya (GPS)</span>
+      </button>
+      <a id="btnOpenGmaps" href="https://www.google.com/maps" target="_blank" class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-semibold flex items-center gap-1 shadow-xs transition-all">
+        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+        <span>Buka Google Maps App</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Dual Mode Switcher Tabs (Leaflet Realtime vs Google Maps Embed) -->
+  <div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl border border-outline-variant text-xs">
+    <button type="button" id="tabBtnLeaflet" onclick="switchMapMode('leaflet')" class="flex-1 py-2 px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 bg-primary text-white shadow-xs">
+      <span class="material-symbols-outlined text-[16px]">two_wheeler</span>
+      <span>Peta Live Armada (Animasi Real-Time)</span>
+    </button>
+    <button type="button" id="tabBtnGmaps" onclick="switchMapMode('gmaps')" class="flex-1 py-2 px-3 rounded-lg font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5">
+      <span class="material-symbols-outlined text-[16px]">map</span>
+      <span>Tampilan Google Maps (Navigasi Jalan)</span>
+    </button>
+  </div>
+
+  <!-- Map Display Canvas Container -->
+  <div class="relative w-full rounded-2xl overflow-hidden shadow-sm border border-outline-variant bg-[#DBEAFE]" style="min-height: 380px;">
+    <!-- View 1: Leaflet Interactive Map -->
+    <div id="liveCourierMapWrap" class="w-full relative" style="height: 380px;">
+      <div id="liveCourierMap" style="width: 100%; height: 380px; min-height: 380px; position: relative; z-index: 1;"></div>
+      
+      <!-- HUD Overlay Pill: Distance & ETA -->
+      <div class="absolute bottom-3 left-3 z-20 pointer-events-none">
+        <div class="px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md shadow-md border border-[#BFDBFE] flex items-center gap-2 text-xs text-[#0B1F3A]">
+          <span class="material-symbols-outlined text-[18px] text-[#2563EB] animate-bounce">two_wheeler</span>
+          <span id="mapDistanceBadge" class="font-bold">Kurir sedang mendekat ke lokasi Anda</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- View 2: Google Maps Official Embed Iframe -->
+    <div id="gmapsEmbedWrap" class="w-full hidden relative" style="height: 380px;">
+      <iframe id="gmapsEmbedFrame" class="w-full h-[380px] border-0" loading="lazy" allowfullscreen src="about:blank"></iframe>
+      <div class="absolute top-2 left-2 z-10 pointer-events-none">
+        <span class="px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-[11px] font-bold text-[#2563EB] shadow-xs border border-[#BFDBFE] flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Google Maps Navigasi Rute Langsung
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Driver Profile Card -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-outline-variant/60">
+  <div class="flex items-center gap-3.5">
+    <div class="relative">
+      <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center font-bold text-xl shadow-md border-2 border-white">
+        RP
+      </div>
+      <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-[#047857] border-2 border-white" title="Aktif di jalan"></div>
+    </div>
+    <div>
+      <div class="flex items-center gap-2">
+        <h4 class="font-headline-sm text-headline-sm text-on-surface font-bold" id="trackCourierName">Rian Pratama</h4>
+        <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">Kurir Armada</span>
+      </div>
+      <div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+        <span class="flex items-center text-amber-600 font-semibold"><span class="material-symbols-outlined text-[15px]">star</span> 4.9</span>
+        <span>•</span>
+        <span id="trackCourierVehicle">Honda Vario (B 4910 SKS)</span>
+        <span>•</span>
+        <span class="font-mono font-bold text-primary" id="trackCourierPhoneText">+62 882-7416-4489</span>
+      </div>
+      <span class="inline-flex items-center gap-1 text-[#047857] font-label-sm text-label-sm font-medium mt-1">
+        <span class="material-symbols-outlined text-[14px]">local_shipping</span> Siap melayani jemput &amp; antar pakaian ke lokasi Anda
+      </span>
+    </div>
+  </div>
+  <!-- Contact Actions -->
+  <div class="flex items-center gap-2 w-full sm:w-auto">
+    <a id="trackCourierWaLink" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-[#047857] hover:bg-[#065f46] text-white font-label-lg text-label-lg font-semibold shadow-sm transition-all flex items-center justify-center gap-1.5" href="https://wa.me/6288274164489" target="_blank">
+      <span class="material-symbols-outlined text-[18px]">chat</span>
+      <span>Chat WhatsApp</span>
+    </a>
+    <a id="trackCourierCallLink" class="px-3.5 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-semibold flex items-center justify-center gap-1 border border-outline-variant shadow-sm transition-all" href="tel:+6288274164489" title="Telepon Kurir Langsung">
+      <span class="material-symbols-outlined text-[18px]">call</span>
+      <span class="hidden sm:inline text-xs">+62 882-7416-4489</span>
+    </a>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<a class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors flex items-center justify-center" href="tel:+6281234567890" title="Panggil Telepon">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</a>
+</div>
+</div>
+<!-- Address Confirmation Details -->
+<div class="pt-3 flex flex-col sm:flex-row items-start sm:items-center justify-between text-on-surface-variant font-body-sm text-body-sm gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">home_pin</span>
+<span>Alamat Pengiriman: <strong>Jl. Melati IV No. 12, RT 03/RW 04, Kebayoran Baru</strong></span>
+</div>
+<button class="text-primary hover:underline font-label-sm text-label-sm font-semibold" type="button">
+              Ubah Alamat
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Extra Reassurance Strip / FAQ Accordion Preview -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">qr_code</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Tagging Barcode Satuan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Setiap kantong cucian memiliki nomor seri unik untuk mencegah risiko pakaian tertukar.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined">sanitizer</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Protokol Higienis</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pencucian suhu optimal, sterilisasi uap air panas, serta packing plastik kedap debu.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Notifikasi Otomatis</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dapatkan update otomatis melalui WhatsApp ketika kurir siap berangkat menuju hunian Anda.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Modal Pembayaran Resmi LaundryKu -->
+<div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-start sm:items-center justify-center overflow-y-auto p-3 sm:p-4 hidden" id="paymentModal" onclick="if(event.target===this) closePaymentModal()">
+<div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 my-auto max-h-[88vh] overflow-y-auto overscroll-contain">
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-3 mb-3 border-b border-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold shadow-xs">
+  <span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div>
+  <span class="font-headline-sm text-headline-sm text-on-surface font-bold block">Pembayaran LaundryKu</span>
+  <span class="font-label-sm text-label-sm text-on-surface-variant">Selesaikan pesanan secara resmi &amp; aman</span>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1.5 rounded-lg hover:bg-surface-container-high transition-colors" onclick="closePaymentModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+
+<!-- Info Tagihan -->
+<div class="text-center py-2 px-4 rounded-xl bg-surface-container-low mb-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Nomor Resi &amp; Total Tagihan:</p>
+<p class="font-label-lg text-label-lg font-mono text-primary font-bold cursor-pointer hover:underline" id="modalOrderResi" onclick="copyResiText(this.textContent.replace('#',''))" title="Klik untuk menyalin resi">LK-202505-0891</p>
+<p class="font-headline-lg text-headline-lg text-on-surface font-black mt-0.5" id="modalOrderTotal">Rp 47.300</p>
+</div>
+
+<!-- Tab Navigation: QRIS vs Transfer Bank -->
+<div class="grid grid-cols-2 gap-2 mb-4 p-1 rounded-xl bg-surface-container">
+  <button id="tabBtnQris" type="button" onclick="switchPayMethod('qris')" class="py-2 rounded-lg font-label-md text-label-md font-bold transition-all bg-surface-container-lowest text-primary shadow-xs">
+    QRIS (Instant)
+  </button>
+  <button id="tabBtnTransfer" type="button" onclick="switchPayMethod('transfer')" class="py-2 rounded-lg font-label-md text-label-md font-bold transition-all text-on-surface-variant hover:text-on-surface">
+    Transfer Bank
+  </button>
+</div>
+
+<!-- Tab Panel: QRIS -->
+<div id="panelQris" class="flex flex-col items-center">
+  <div class="w-full max-w-[260px] bg-white p-3 rounded-2xl shadow-sm border border-outline-variant/60 flex flex-col items-center">
+    <div class="w-full flex items-center justify-between pb-2 border-b border-gray-100 mb-2">
+      <span class="font-black text-gray-900 text-xs tracking-wider">QRIS</span>
+      <span class="text-[10px] text-gray-500 font-semibold">GPN • BI Standar</span>
+    </div>
+    <!-- Real Dynamic QR Image -->
+    <img id="qrisImage" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=00020101021226670016ID.CO.LAUNDRYKU01189360091800000000015204581253033605802ID5910LAUNDRYKU6007BANDUNG" alt="QRIS LaundryKu" class="w-48 h-48 object-contain rounded-lg" />
+    <span class="text-[11px] font-bold text-gray-800 mt-2">NMID: ID1024351982741</span>
+  </div>
+  <p class="font-label-sm text-label-sm text-on-surface-variant text-center mt-3">
+    Scan dengan <strong>BCA Mobile, Livin Mandiri, BRImo, GoPay, OVO, DANA, ShopeePay</strong>
+  </p>
+</div>
+
+<!-- Tab Panel: Transfer Bank -->
+<div id="panelTransfer" class="hidden flex-col gap-3">
+  <!-- Rekening BCA -->
+  <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800">BCA</span>
+        <span class="font-mono font-bold text-sm text-on-surface">8735-0912-34</span>
+      </div>
+      <p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">a.n. LaundryKu Indonesia</p>
+    </div>
+    <button type="button" onclick="copyBankAcc('8735091234', 'BCA')" class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-primary hover:text-white text-xs font-bold transition-colors">
+      Salin
+    </button>
+  </div>
+  <!-- Rekening Mandiri -->
+  <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-900">Mandiri</span>
+        <span class="font-mono font-bold text-sm text-on-surface">137-00-1928-334</span>
+      </div>
+      <p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">a.n. LaundryKu Indonesia</p>
+    </div>
+    <button type="button" onclick="copyBankAcc('137001928334', 'Mandiri')" class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-primary hover:text-white text-xs font-bold transition-colors">
+      Salin
+    </button>
+  </div>
+  <!-- Rekening BRI -->
+  <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-xs px-2 py-0.5 rounded bg-sky-100 text-sky-900">BRI</span>
+        <span class="font-mono font-bold text-sm text-on-surface">0341-01-002345-301</span>
+      </div>
+      <p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">a.n. LaundryKu Indonesia</p>
+    </div>
+    <button type="button" onclick="copyBankAcc('034101002345301', 'BRI')" class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-primary hover:text-white text-xs font-bold transition-colors">
+      Salin
+    </button>
+  </div>
+</div>
+
+<!-- Upload Bukti & WhatsApp Confirmation -->
+<div class="mt-4 pt-3 border-t border-surface-container">
+  <label class="block font-label-md text-label-md font-semibold text-on-surface mb-1.5">
+    Unggah Bukti Transfer / Struk (Opsional):
+  </label>
+  <input type="file" id="payReceiptUpload" accept="image/*" onchange="previewPayReceipt(event)" class="w-full text-xs text-on-surface-variant file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-surface-container file:text-on-surface hover:file:bg-primary hover:file:text-white cursor-pointer" />
+  <div id="payReceiptPreviewBox" class="hidden mt-2 p-2 rounded-lg bg-surface-container-low text-center">
+    <img id="payReceiptImg" src="" alt="Pratinjau Struk" class="max-h-32 mx-auto rounded-md shadow-xs" />
+  </div>
+</div>
+
+<!-- Actions -->
+<div class="flex flex-col gap-2 mt-5">
+  <button class="w-full py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-sm transition-all flex items-center justify-center gap-2" onclick="confirmRealPayment()" type="button">
+    <span class="material-symbols-outlined text-[18px]">verified</span>
+    Konfirmasi Saya Sudah Bayar
+  </button>
+  <button class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-label-md text-label-md font-semibold transition-all flex items-center justify-center gap-2" onclick="confirmPaymentViaWa()" type="button">
+    <span class="material-symbols-outlined text-[18px]">chat</span>
+    Konfirmasi via WhatsApp Kasir
+  </button>
+  <button class="w-full py-2 rounded-xl bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container-high transition-colors" onclick="closePaymentModal()" type="button">
+    Kembali ke Rincian
+  </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toastNotification">
+<div class="bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" id="toastIcon">check_circle</span>
+<span class="font-body-md text-body-md" id="toastMessage">Operasi berhasil diselesaikan.</span>
+</div>
+</div>
+<!-- Client-side Interaction JavaScript -->
+<script>
+    let currentTrackedOrder = null;
+
+    
+    // ==========================================
+    // REAL-TIME LEAFLET LIVE COURIER MAP
+    // ==========================================
+    let courierMap = null;
+    let userMarker = null;
+    let courierMarker = null;
+    let routeLine = null;
+    let moveInterval = null;
+
+    let currentCoords = {
+      lat: -6.2088,
+      lng: 106.8456
+    };
+
+    let courierCoords = {
+      lat: -6.2030,
+      lng: 106.8390
+    };
+
+    function initLiveCourierMap() {
+      const mapElem = document.getElementById('liveCourierMap');
+      if (!mapElem || typeof L === 'undefined') return;
+
+      if (courierMap) {
+        courierMap.remove();
+        courierMap = null;
+      }
+
+      // Check saved coordinates in localStorage
+      try {
+        const saved = localStorage.getItem('laundryku_user_coords');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.lat && parsed.lng) {
+            currentCoords.lat = parseFloat(parsed.lat);
+            currentCoords.lng = parseFloat(parsed.lng);
+            courierCoords.lat = currentCoords.lat + 0.0068;
+            courierCoords.lng = currentCoords.lng - 0.0055;
+          }
+        }
+      } catch (e) {}
+
+      courierMap = L.map('liveCourierMap', {
+        zoomControl: true,
+        attributionControl: false
+      }).setView([currentCoords.lat, currentCoords.lng], 15);
+
+      // High-compatibility CartoDB Voyager tiles with fallback
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        subdomains: 'abcd',
+        attribution: '© OpenStreetMap, © CARTO'
+      }).addTo(courierMap);
+
+      // Custom User Home Pin
+      const homeIcon = L.divIcon({
+        className: 'custom-home-pin',
+        html: `
+          <div class="relative flex items-center justify-center">
+            <span class="absolute w-10 h-10 rounded-full bg-emerald-500/30 animate-ping"></span>
+            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg border-2 border-white">
+              <span class="material-symbols-outlined text-[19px]">home</span>
+            </div>
+          </div>
+        `,
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+      });
+
+      // Custom Courier Motorcycle Pin
+      const courierIcon = L.divIcon({
+        className: 'custom-courier-pin',
+        html: `
+          <div class="relative flex items-center justify-center">
+            <span class="absolute w-12 h-12 rounded-full bg-[#2563EB]/30 animate-pulse"></span>
+            <div class="w-10 h-10 rounded-full bg-[#2563EB] text-white flex items-center justify-center shadow-xl border-2 border-white">
+              <span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+            </div>
+          </div>
+        `,
+        iconSize: [40, 40],
+        iconAnchor: [20, 20]
+      });
+
+      userMarker = L.marker([currentCoords.lat, currentCoords.lng], { icon: homeIcon })
+        .addTo(courierMap)
+        .bindPopup('<b>Lokasi Anda (Titik Jemput/Antar)</b><br>Menunggu Kurir Rian');
+
+      courierMarker = L.marker([courierCoords.lat, courierCoords.lng], { icon: courierIcon })
+        .addTo(courierMap)
+        .bindPopup('<b>Kurir Rian Pratama</b><br>Armada Honda Vario B 4910 SKS<br>Telp: +62 882-7416-4489');
+
+      routeLine = L.polyline([
+        [courierCoords.lat, courierCoords.lng],
+        [(courierCoords.lat + currentCoords.lat) / 2 + 0.0008, (courierCoords.lng + currentCoords.lng) / 2 - 0.0008],
+        [currentCoords.lat, currentCoords.lng]
+      ], {
+        color: '#2563EB',
+        weight: 5,
+        opacity: 0.85,
+        dashArray: '8, 8'
+      }).addTo(courierMap);
+
+      const bounds = L.latLngBounds([
+        [currentCoords.lat, currentCoords.lng],
+        [courierCoords.lat, courierCoords.lng]
+      ]);
+      courierMap.fitBounds(bounds, { padding: [40, 40] });
+      setTimeout(() => { if (courierMap) courierMap.invalidateSize(); }, 350);
+
+      updateDistanceDisplay();
+      updateGmapsEmbed();
+      requestLiveGPS();
+      startCourierMovement();
+    }
+
+    function switchMapMode(mode) {
+      const leafletWrap = document.getElementById('liveCourierMapWrap');
+      const gmapsWrap = document.getElementById('gmapsEmbedWrap');
+      const tabLeaflet = document.getElementById('tabBtnLeaflet');
+      const tabGmaps = document.getElementById('tabBtnGmaps');
+
+      if (mode === 'gmaps') {
+        if (leafletWrap) leafletWrap.classList.add('hidden');
+        if (gmapsWrap) gmapsWrap.classList.remove('hidden');
+        if (tabGmaps) {
+          tabGmaps.className = 'flex-1 py-2 px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 bg-primary text-white shadow-xs';
+        }
+        if (tabLeaflet) {
+          tabLeaflet.className = 'flex-1 py-2 px-3 rounded-lg font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5';
+        }
+        updateGmapsEmbed();
+      } else {
+        if (gmapsWrap) gmapsWrap.classList.add('hidden');
+        if (leafletWrap) leafletWrap.classList.remove('hidden');
+        if (tabLeaflet) {
+          tabLeaflet.className = 'flex-1 py-2 px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 bg-primary text-white shadow-xs';
+        }
+        if (tabGmaps) {
+          tabGmaps.className = 'flex-1 py-2 px-3 rounded-lg font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5';
+        }
+        if (courierMap) {
+          setTimeout(() => { courierMap.invalidateSize(); }, 200);
+        }
+      }
+    }
+
+    function updateGmapsEmbed() {
+      const frame = document.getElementById('gmapsEmbedFrame');
+      if (frame) {
+        frame.src = `https://maps.google.com/maps?saddr=${courierCoords.lat},${courierCoords.lng}&daddr=${currentCoords.lat},${currentCoords.lng}&hl=id&output=embed`;
+      }
+    }
+
+    function requestLiveGPS() {
+      const statusBadge = document.getElementById('mapGpsStatusText');
+      if (statusBadge) statusBadge.innerText = 'Mengunci sinyal satelit GPS Anda...';
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            currentCoords.lat = lat;
+            currentCoords.lng = lng;
+
+            // Offset courier relative to user
+            courierCoords.lat = lat + 0.0068;
+            courierCoords.lng = lng - 0.0055;
+
+            localStorage.setItem('laundryku_user_coords', JSON.stringify({ lat, lng }));
+
+            if (userMarker) userMarker.setLatLng([lat, lng]);
+            if (courierMarker) courierMarker.setLatLng([courierCoords.lat, courierCoords.lng]);
+            if (routeLine) {
+              routeLine.setLatLngs([
+                [courierCoords.lat, courierCoords.lng],
+                [(courierCoords.lat + lat)/2 + 0.0008, (courierCoords.lng + lng)/2 - 0.0008],
+                [lat, lng]
+              ]);
+            }
+
+            if (courierMap) {
+              const bounds = L.latLngBounds([
+                [lat, lng],
+                [courierCoords.lat, courierCoords.lng]
+              ]);
+              courierMap.fitBounds(bounds, { padding: [45, 45] });
+            }
+
+            if (statusBadge) {
+              statusBadge.innerText = `GPS Terkunci: ${lat.toFixed(4)}, ${lng.toFixed(4)} (Akurasi: Â±${Math.round(pos.coords.accuracy || 4)}m)`;
+            }
+
+            const gmapsBtn = document.getElementById('btnOpenGmaps');
+            if (gmapsBtn) {
+              gmapsBtn.href = `https://www.google.com/maps/dir/?api=1&origin=${courierCoords.lat},${courierCoords.lng}&destination=${lat},${lng}&travelmode=driving`;
+            }
+            updateGmapsEmbed();
+
+            updateDistanceDisplay();
+            showToast('Peta berhasil disesuaikan persis dengan lokasi Anda saat ini!');
+          },
+          (err) => {
+            console.warn('Geolocation notice:', err.message);
+            try {
+              const saved = JSON.parse(localStorage.getItem('laundryku_user_coords') || '{}');
+              if (saved.lat && saved.lng) {
+                currentCoords.lat = parseFloat(saved.lat);
+                currentCoords.lng = parseFloat(saved.lng);
+                courierCoords.lat = currentCoords.lat + 0.007;
+                courierCoords.lng = currentCoords.lng - 0.005;
+                if (userMarker) userMarker.setLatLng([currentCoords.lat, currentCoords.lng]);
+                if (courierMarker) courierMarker.setLatLng([courierCoords.lat, courierCoords.lng]);
+                if (trackingMap) {
+                  const bounds = L.latLngBounds([
+                    [currentCoords.lat, currentCoords.lng],
+                    [courierCoords.lat, courierCoords.lng]
+                  ]);
+                  trackingMap.fitBounds(bounds, { padding: [40, 40] });
+                }
+                if (statusBadge) statusBadge.innerText = `Lokasi Tersimpan: ${currentCoords.lat.toFixed(4)}, ${currentCoords.lng.toFixed(4)}`;
+                updateDistanceDisplay();
+                updateGmapsEmbed();
+                return;
+              }
+            } catch(e) {}
+
+            fetch('https://get.geojs.io/v1/ip/geo.json')
+              .then(r => r.json())
+              .then(data => {
+                if (data && data.latitude && data.longitude) {
+                  const lat = parseFloat(data.latitude);
+                  const lng = parseFloat(data.longitude);
+                  currentCoords.lat = lat;
+                  currentCoords.lng = lng;
+                  courierCoords.lat = lat + 0.007;
+                  courierCoords.lng = lng - 0.005;
+                  if (userMarker) userMarker.setLatLng([lat, lng]);
+                  if (courierMarker) courierMarker.setLatLng([courierCoords.lat, courierCoords.lng]);
+                  if (trackingMap) {
+                    const bounds = L.latLngBounds([
+                      [lat, lng],
+                      [courierCoords.lat, courierCoords.lng]
+                    ]);
+                    trackingMap.fitBounds(bounds, { padding: [40, 40] });
+                  }
+                  if (statusBadge) statusBadge.innerText = `Lokasi Jaringan: ${data.city || 'Indonesia'} (Â±500m)`;
+                  updateDistanceDisplay();
+                  updateGmapsEmbed();
+                  localStorage.setItem('laundryku_user_coords', JSON.stringify({ lat, lng, city: data.city }));
+                }
+              })
+              .catch(() => {
+                if (statusBadge) statusBadge.innerText = 'GPS default: Radius Pelanggan';
+                updateGmapsEmbed();
+              });
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+      }
+    }
+
+    function updateDistanceDisplay() {
+      const distKm = getDistanceKm(courierCoords.lat, courierCoords.lng, currentCoords.lat, currentCoords.lng);
+      const distMeters = Math.round(distKm * 1000);
+      const minutes = Math.max(2, Math.round(distKm * 3.2));
+
+      const distBadge = document.getElementById('mapDistanceBadge');
+      if (distBadge) {
+        distBadge.innerText = `Kurir: ${distMeters < 1000 ? distMeters + ' meter' : distKm.toFixed(1) + ' km'} lagi (~${minutes} menit)`;
+      }
+    }
+
+    function startCourierMovement() {
+      if (moveInterval) clearInterval(moveInterval);
+      moveInterval = setInterval(() => {
+        const dLat = (currentCoords.lat - courierCoords.lat) * 0.035;
+        const dLng = (currentCoords.lng - courierCoords.lng) * 0.035;
+
+        const dist = getDistanceKm(courierCoords.lat, courierCoords.lng, currentCoords.lat, currentCoords.lng);
+        if (dist < 0.03) return; // arrived
+
+        courierCoords.lat += dLat;
+        courierCoords.lng += dLng;
+
+        if (courierMarker) {
+          courierMarker.setLatLng([courierCoords.lat, courierCoords.lng]);
+        }
+        if (routeLine) {
+          routeLine.setLatLngs([
+            [courierCoords.lat, courierCoords.lng],
+            [currentCoords.lat, currentCoords.lng]
+          ]);
+        }
+
+        updateDistanceDisplay();
+      }, 3500);
+    }
+
+    function getDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+
+    function renderOrderDetails(order) {
+      currentTrackedOrder = order;
+      const notFoundBox = document.getElementById('trackNotFoundNotice');
+      const contentWrapper = document.getElementById('trackingContentWrapper');
+
+      if (!order) {
+        notFoundBox.classList.remove('hidden');
+        contentWrapper.classList.add('hidden');
+        return;
+      }
+
+      notFoundBox.classList.add('hidden');
+      contentWrapper.classList.remove('hidden');
+
+      // 1. Header Information
+      document.getElementById('trackOrderResi').textContent = '#' + (order.resi ? order.resi.replace(/^#+/, '') : '');
+      document.getElementById('trackOrderStatusText').textContent = order.status;
+      document.getElementById('trackOrderDeliveryType').textContent = order.deliveryType || 'Layanan Reguler';
+      document.getElementById('trackOrderCustomer').textContent = order.customerName;
+      document.getElementById('trackOrderDate').textContent = order.createdAt;
+      document.getElementById('trackOrderService').textContent = order.serviceName;
+
+      // 2. Stages Timeline
+      const stage = order.stage || 1;
+      document.getElementById('trackStagesCompletedText').textContent = `${stage} dari 7 Tahap Selesai`;
+      const fillPercent = Math.min(Math.round((stage / 7) * 100), 100);
+      document.getElementById('trackProgressFill').style.width = fillPercent + '%';
+
+      // Rebuild stepper
+      const stepperContainer = document.getElementById('trackStepperGrid');
+      if (stepperContainer) {
+        const steps = [
+          { num: 1, name: 'Pesanan Masuk', icon: 'check', desc: 'Order Diterima' },
+          { num: 2, name: 'Jemput / Outlet', icon: 'local_shipping', desc: 'Armada / Drop-off' },
+          { num: 3, name: 'Ditimbang Staf', icon: 'scale', desc: (order.actualWeight || order.estWeight) + ' kg' },
+          { num: 4, name: 'Dicuci & Kering', icon: 'water_drop', desc: 'Higienis Terpisah' },
+          { num: 5, name: 'Setrika & Packing', icon: 'iron', desc: 'Setrika Uap' },
+          { num: 6, name: 'Siap Diantar', icon: 'moped', desc: 'Kurir Menuju Lokasi' },
+          { num: 7, name: 'Selesai & Lunas', icon: 'task_alt', desc: 'Serah Terima' }
+        ];
+
+        let stepperHtml = '';
+        steps.forEach(s => {
+          if (s.num < stage) {
+            // Completed step
+            stepperHtml += `
+              <div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 group">
+                <div class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm shrink-0 transition-transform group-hover:scale-105">
+                  <span class="material-symbols-outlined text-[20px]">check</span>
+                </div>
+                <div>
+                  <p class="font-label-lg text-label-lg text-on-surface font-semibold">${s.name}</p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">${s.desc}</p>
+                  <span class="inline-block mt-1 font-label-sm text-label-sm text-tertiary font-medium">Selesai</span>
+                </div>
+              </div>
+            `;
+          } else if (s.num === stage) {
+            // Current in progress
+            stepperHtml += `
+              <div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 group">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md ring-4 ring-primary-fixed shrink-0 animate-pulse">
+                  <span class="material-symbols-outlined text-[22px]">${s.icon}</span>
+                </div>
+                <div>
+                  <p class="font-label-lg text-label-lg text-primary font-bold">${s.name}</p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">${s.desc}</p>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">Sedang Proses</span>
+                </div>
+              </div>
+            `;
+          } else {
+            // Pending step
+            stepperHtml += `
+              <div class="flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-3 lg:gap-2 opacity-60">
+                <div class="w-12 h-12 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">${s.icon}</span>
+                </div>
+                <div>
+                  <p class="font-label-lg text-label-lg text-on-surface font-semibold">${s.name}</p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">${s.desc}</p>
+                  <span class="inline-block mt-1 font-label-sm text-label-sm text-outline">Menunggu</span>
+                </div>
+              </div>
+            `;
+          }
+        });
+        stepperContainer.innerHTML = stepperHtml;
+      }
+
+      // 3. Billing Breakdown
+      const weight = order.actualWeight || order.estWeight || 3;
+      const subtotal = weight * (order.pricePerKg || 9000);
+      document.getElementById('trackBillServiceTitle').textContent = order.serviceName;
+      document.getElementById('trackBillServiceFormula').textContent = `Berat: ${weight} kg Ã— ${LaundryKu.formatRupiah(order.pricePerKg)}`;
+      document.getElementById('trackBillSubtotal').textContent = LaundryKu.formatRupiah(subtotal);
+      
+      document.getElementById('trackBillDeliveryTitle').textContent = order.deliveryType || 'Biaya Antar-Jemput';
+      document.getElementById('trackBillDeliveryFee').textContent = order.deliveryFee === 0 ? 'Gratis (Rp 0)' : LaundryKu.formatRupiah(order.deliveryFee);
+
+      const discountRow = document.getElementById('trackBillDiscountRow');
+      if (order.discount && order.discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('trackBillDiscountCode').textContent = `Voucher (${order.voucherCode || 'PROMO'})`;
+        document.getElementById('trackBillDiscountVal').textContent = '-' + LaundryKu.formatRupiah(order.discount);
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      document.getElementById('trackBillTotal').textContent = LaundryKu.formatRupiah(order.totalPrice);
+
+      // Payment Status
+      const payBadge = document.getElementById('trackBillPaymentBadge');
+      const payOnlineBtn = document.getElementById('payOnlineBtn');
+      const payCodBtn = document.getElementById('payCodBtn');
+
+      if (order.paymentStatus === 'Lunas') {
+        payBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center gap-1';
+        payBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Lunas Terverifikasi';
+
+        payOnlineBtn.disabled = true;
+        payOnlineBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">verified</span> Sudah Dibayar Lunas';
+        payOnlineBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-tertiary text-on-tertiary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 cursor-default';
+        if (payCodBtn) payCodBtn.classList.add('hidden');
+      } else {
+        payBadge.className = 'px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1';
+        payBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Menunggu Pelunasan';
+
+        payOnlineBtn.disabled = false;
+        payOnlineBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span> <span>Bayar Online Sekarang (QRIS / GoPay / VA)</span>';
+        payOnlineBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-md transition-all flex items-center justify-center gap-2 group';
+        if (payCodBtn) payCodBtn.classList.remove('hidden');
+      }
+
+      // 4. Courier & Address
+      document.getElementById('trackMapAddress').textContent = order.address || 'Alamat Penjemputan';
+      if (document.getElementById('trackCourierName')) {
+        document.getElementById('trackCourierName').textContent = order.courier && order.courier !== '-' ? order.courier : 'Staf Meja Depan';
+      }
+      if (document.getElementById('trackCourierVehicle')) {
+        document.getElementById('trackCourierVehicle').textContent = order.courierVehicle || 'Armada Outlet Melati';
+      }
+      if (document.getElementById('trackCourierWaLink')) {
+        const phone = (order.courierPhone || '081234567890').replace(/[\s\-\+]/g, '');
+        document.getElementById('trackCourierWaLink').href = `https://wa.me/6288274164489?text=Halo%20Kurir%20Rian%20Pratama,%20saya%20pelanggan%20resi%20${order.resi}`;
+      if (document.getElementById('trackCourierCallLink')) document.getElementById('trackCourierCallLink').href = 'tel:+6288274164489';
+      }
+
+      // 5. Update Modal IDs
+      document.getElementById('modalOrderResi').textContent = '#' + order.resi;
+      document.getElementById('modalOrderTotal').textContent = LaundryKu.formatRupiah(order.totalPrice);
+      initLiveCourierMap();
+    }
+
+    function printCurrentOrderReceipt() {
+      const resi = (currentTrackedOrder && currentTrackedOrder.resi) ? currentTrackedOrder.resi : 'LK-202505-0891';
+      LaundryKuReceipt.openReceiptModal(resi, 'customer');
+    }
+
+    function searchOrder(code) {
+      const cleaned = LaundryKu.cleanResi(code);
+      if (!cleaned) {
+        showToast('Silakan masukkan nomor resi.');
+        return;
+      }
+      const order = LaundryKu.getOrder(cleaned);
+      if (order) {
+        renderOrderDetails(order);
+        showToast('Pesanan #' + order.resi + ' berhasil dimuat!');
+      } else {
+        renderOrderDetails(null);
+        document.getElementById('notFoundMsg').textContent = `Pesanan dengan nomor resi "${code}" tidak ditemukan. Pastikan format nomor resi benar (contoh: LK-202505-0891).`;
+        showToast('Nomor resi tidak ditemukan.', 'error');
+      }
+    }
+
+    let selectedPayMethod = 'qris';
+    let uploadedReceiptBase64 = null;
+
+    function triggerPaymentModal() {
+      if (!currentTrackedOrder) return;
+      document.getElementById('modalOrderResi').textContent = '#' + currentTrackedOrder.resi;
+      document.getElementById('modalOrderTotal').textContent = LaundryKu.formatRupiah(currentTrackedOrder.totalPrice);
+      
+      // Update dynamic QR code with order details
+      const qrisImg = document.getElementById('qrisImage');
+      if (qrisImg) {
+        const payload = `LAUNDRYKU-QRIS-${currentTrackedOrder.resi}-${currentTrackedOrder.totalPrice}`;
+        qrisImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
+      }
+
+      switchPayMethod('qris');
+      const modal = document.getElementById('paymentModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('paymentModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchPayMethod(method) {
+      selectedPayMethod = method;
+      const tabQris = document.getElementById('tabBtnQris');
+      const tabTransfer = document.getElementById('tabBtnTransfer');
+      const panelQris = document.getElementById('panelQris');
+      const panelTransfer = document.getElementById('panelTransfer');
+
+      if (method === 'qris') {
+        tabQris.className = 'py-2 rounded-lg font-label-md text-label-md font-bold transition-all bg-surface-container-lowest text-primary shadow-xs';
+        tabTransfer.className = 'py-2 rounded-lg font-label-md text-label-md font-bold transition-all text-on-surface-variant hover:text-on-surface';
+        panelQris.classList.remove('hidden');
+        panelQris.classList.add('flex');
+        panelTransfer.classList.add('hidden');
+        panelTransfer.classList.remove('flex');
+      } else {
+        tabTransfer.className = 'py-2 rounded-lg font-label-md text-label-md font-bold transition-all bg-surface-container-lowest text-primary shadow-xs';
+        tabQris.className = 'py-2 rounded-lg font-label-md text-label-md font-bold transition-all text-on-surface-variant hover:text-on-surface';
+        panelTransfer.classList.remove('hidden');
+        panelTransfer.classList.add('flex');
+        panelQris.classList.add('hidden');
+        panelQris.classList.remove('flex');
+      }
+    }
+
+    function copyBankAcc(accNumber, bankName) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(accNumber).then(() => {
+          showToast(`Nomor Rekening ${bankName} (${accNumber}) disalin!`);
+        });
+      } else {
+        showToast(`Rekening ${bankName}: ${accNumber}`);
+      }
+    }
+
+    function previewPayReceipt(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedReceiptBase64 = evt.target.result;
+        const box = document.getElementById('payReceiptPreviewBox');
+        const img = document.getElementById('payReceiptImg');
+        if (box && img) {
+          img.src = uploadedReceiptBase64;
+          box.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function confirmRealPayment() {
+      closePaymentModal();
+      if (!currentTrackedOrder) return;
+
+      const methodLabel = selectedPayMethod === 'qris' ? 'QRIS Standar' : 'Transfer Bank';
+
+      // Update in LaundryKu state to Lunas
+      LaundryKu.updateOrderStatus(currentTrackedOrder.resi, null, null, null, `Lunas (${methodLabel})`);
+      const updated = LaundryKu.getOrder(currentTrackedOrder.resi);
+      renderOrderDetails(updated);
+
+      showToast(`Pembayaran ${methodLabel} Sebesar ${LaundryKu.formatRupiah(updated.totalPrice)} Berhasil Dikonfirmasi!`);
+    }
+
+    function confirmPaymentViaWa() {
+      if (!currentTrackedOrder) return;
+      const resi = currentTrackedOrder.resi;
+      const nominal = LaundryKu.formatRupiah(currentTrackedOrder.totalPrice);
+      const cust = currentTrackedOrder.customerName || 'Pelanggan';
+      const methodLabel = selectedPayMethod === 'qris' ? 'QRIS' : 'Transfer Bank';
+      const msg = `Halo Admin Kasir LaundryKu, saya ingin mengonfirmasi pembayaran pesanan saya:%0A- Resi: ${resi}%0A- Nama: ${cust}%0A- Total: ${nominal}%0A- Metode: ${methodLabel}%0AMohon dicek dan diverifikasi. Terima kasih!`;
+      
+      window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank');
+      confirmRealPayment();
+    }
+
+    function selectCod() {
+      if (!currentTrackedOrder) return;
+      showToast(`Pilihan COD berhasil dicatat. Siapkan uang pas ${LaundryKu.formatRupiah(currentTrackedOrder.totalPrice)} untuk Kurir.`);
+    }
+
+    function quickFill(code) {
+      document.getElementById('orderInput').value = code;
+      searchOrder(code);
+    }
+
+    function clearInput() {
+      document.getElementById('orderInput').value = '';
+      document.getElementById('orderInput').focus();
+    }
+
+    function showToast(msg, iconType = 'check_circle') {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      toastMsg.innerText = msg;
+      toastIcon.innerText = iconType;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+
+    document.getElementById('trackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = document.getElementById('orderInput').value.trim();
+      searchOrder(val);
+    });
+
+    // Auto-load on page load (from URL param or default demo)
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const queryResi = params.get('resi');
+      if (queryResi) {
+        document.getElementById('orderInput').value = queryResi;
+        searchOrder(queryResi);
+      } else {
+        searchOrder('LK-202505-0891');
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] mt-space-xl"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><img src="logo.svg" alt="LaundryKu" class="h-10 w-auto object-contain"></div><p class="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">Layanan cuci, setrika uap, dan perawatan pakaian profesional tanpa antre dan tanpa registrasi rumit. Praktis, wangi, higienis, dan tepat waktu.</p><div class="flex items-center gap-space-sm mt-space-sm"><span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm font-semibold"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Outlet Buka Setiap Hari</span></div></div><div class="flex flex-col gap-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface">Tautan Cepat</h3><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="flex items-center gap-1.5"><a class="hover:text-primary transition-colors" data-path="beranda" href="index.html">Beranda Utama</a></li><li class="flex items-center gap-1.5"><a class="hover:text-primary transition-colors" data-path="layanan" href="index.html#layanan">Daftar Layanan &amp; Paket</a></li><li class="flex items-center gap-1.5"><a class="hover:text-primary transition-colors" data-path="cara-kerja" href="index.html#cara-kerja">Alur Kerja &amp; Pickup</a></li><li class="flex items-center gap-1.5"><a class="hover:text-primary transition-colors" data-path="promo" href="index.html#promo">Promo Kilat &amp; Voucher</a></li><li class="flex items-center gap-1.5"><a class="hover:text-primary transition-colors" data-path="lacak-pesanan" href="lacak.html">Cek Resi &amp; Status Cucian</a></li></ul></div><div class="flex flex-col gap-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface">Operasional &amp; Kontak</h3><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Jl. Melati Raya No. 42, Kebayoran Baru, Jakarta Selatan</p><div class="flex flex-col gap-1 text-on-surface-variant font-body-md text-body-md"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">schedule</span><span>07.00 - 21.00 WIB</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">call</span><span>+62 812-3456-7890</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">mail</span><span>halo@laundryku.co.id</span></div></div></div><div class="flex flex-col gap-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface">Pembayaran Aman</h3><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Transaksi fleksibel tanpa ribet menggunakan metode terverifikasi:</p><div class="flex flex-wrap gap-space-xs mt-space-xs"><span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm font-semibold">Tunai di Tempat (COD)</span><span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm font-semibold">QRIS Midtrans</span><span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm font-semibold">GoPay / OVO / Dana</span><span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm font-semibold">Transfer Bank</span></div></div></div><div class="mt-space-xl pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2025 LaundryKu. Hak Cipta Dilindungi Undang-Undang.</p><div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors" data-path="syarat-ketentuan" href="index.html#layanan">Syarat Layanan Garansi</a><a class="hover:text-primary transition-colors" data-path="kebijakan-privasi" href="index.html">Kebijakan Privasi</a><a class="hover:text-primary transition-colors font-medium" data-path="masuk-staf" href="login-staf.html">Portal Khusus Staf</a></div></div></div></footer></body></html>

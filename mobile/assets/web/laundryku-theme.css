@@ -1,0 +1,613 @@
+/* ==========================================================================
+   LaundryKu - Blue Glassmorphism Modern UI Stylesheet
+   Deep Navy (#0B1F3A) • Royal Blue (#2563EB) • Electric Blue (#38BDF8)
+   Frosted Glass Surfaces, Specular Borders & Ambient Light Reflections
+   ========================================================================== */
+
+:root {
+  --lk-navy: #0B1F3A;
+  --lk-royal: #2563EB;
+  --lk-royal-dark: #1D4ED8;
+  --lk-electric: #38BDF8;
+  --lk-light-blue: #DBEAFE;
+  --lk-ice: #EFF6FF;
+  --lk-text-main: #0B1F3A;
+  --lk-text-muted: #475569;
+  --lk-glass-bg: rgba(255, 255, 255, 0.58);
+  --lk-glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --lk-glass-bg-soft: rgba(255, 255, 255, 0.36);
+  --lk-glass-border: rgba(255, 255, 255, 0.72);
+  --lk-glass-border-blue: rgba(147, 197, 253, 0.55);
+  --lk-glass-shadow: 0 10px 34px -6px rgba(11, 31, 58, 0.09), 0 2px 10px rgba(37, 99, 235, 0.06);
+  --lk-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(191, 219, 254, 0.35);
+}
+
+/* Global Blue Glassmorphism Canvas */
+html {
+  color-scheme: light;
+  background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 45%, #F8FAFC 100%);
+  color: var(--lk-navy);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 74% 82%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+    linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 48%, #F8FAFC 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--lk-navy) !important;
+  min-height: 100vh;
+}
+
+/* Custom Blue Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(219, 234, 254, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.65);
+}
+
+/* Blue Glassmorphism Utility Classes */
+.glass-panel,
+.lk-glass {
+  background: var(--lk-glass-bg) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid var(--lk-glass-border) !important;
+  box-shadow: var(--lk-glass-shadow), var(--lk-glass-highlight) !important;
+}
+
+.lk-glass-strong {
+  background: var(--lk-glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 16px 40px -8px rgba(11, 31, 58, 0.14), var(--lk-glass-highlight) !important;
+}
+
+.lk-glass-soft {
+  background: var(--lk-glass-bg-soft) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 6px 20px rgba(11, 31, 58, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Primary Blue Gradients & Glows */
+.bg-gradient-blue,
+.bg-gradient-maroon {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 55%, #0B1F3A 100%) !important;
+  box-shadow: 0 10px 26px -4px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.bg-gradient-blue-electric {
+  background: linear-gradient(135deg, #38BDF8 0%, #2563EB 55%, #1D4ED8 100%) !important;
+  box-shadow: 0 10px 26px -4px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+.bg-gradient-blue-subtle,
+.bg-gradient-maroon-subtle {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.65) 0%, rgba(255, 255, 255, 0.7) 100%) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(147, 197, 253, 0.55) !important;
+}
+
+.text-gradient-blue,
+.text-gradient-maroon {
+  background: linear-gradient(135deg, #0B1F3A 0%, #2563EB 60%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Global Frosted Glass Enhancement for Surface Cards, Headers, Sidebars & Footers */
+header.fixed,
+aside.fixed,
+footer {
+  background: rgba(255, 255, 255, 0.68) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 8px 32px rgba(11, 31, 58, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+main.bg-background,
+main.bg-surface,
+section.bg-surface,
+section.bg-background {
+  background: transparent !important;
+}
+
+.bg-surface-container-lowest {
+  background: rgba(255, 255, 255, 0.66) !important;
+  backdrop-filter: blur(16px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(155%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 8px 28px -6px rgba(11, 31, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.bg-surface-container-low {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-color: rgba(255, 255, 255, 0.58) !important;
+}
+
+/* Hover Glow & Smooth Transitions */
+.card-hover-blue,
+.card-hover-maroon {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+.card-hover-blue:hover,
+.card-hover-maroon:hover {
+  border-color: rgba(56, 189, 248, 0.75) !important;
+  box-shadow: 0 16px 36px -8px rgba(37, 99, 235, 0.2), 0 0 0 1px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  transform: translateY(-3px);
+}
+
+/* Glassmorphic Form Inputs */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #0B1F3A !important;
+  border: 1px solid rgba(147, 197, 253, 0.6) !important;
+  box-shadow: inset 0 1px 2px rgba(11, 31, 58, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28) !important;
+  outline: none !important;
+}
+
+/* Selection highlight in Royal Blue */
+::selection {
+  background-color: #2563EB;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Mobile Responsive Navigation & Layout Fixes
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  aside.fixed, aside[class*="w-72"], aside[class*="w-64"] {
+    transform: translateX(-105%) !important;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 8px 0 32px rgba(11, 31, 58, 0.18) !important;
+    z-index: 99999 !important;
+    width: 280px !important;
+    max-width: 85vw !important;
+    visibility: visible !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  }
+
+  aside.fixed.mobile-nav-open,
+  aside[class*="w-72"].mobile-nav-open,
+  aside[class*="w-64"].mobile-nav-open {
+    transform: translateX(0) !important;
+  }
+
+  aside.sticky,
+  aside[class*="col-span"],
+  aside:not(.fixed) {
+    transform: none !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    visibility: visible !important;
+  }
+
+  .pl-72, .pl-64, [class*="pl-72"], [class*="pl-64"] {
+    padding-left: 0 !important;
+    width: 100% !important;
+  }
+
+  header.fixed.left-72,
+  header.fixed.left-64,
+  header[class*="left-72"],
+  header[class*="left-64"] {
+    left: 0 !important;
+    width: 100% !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  header.fixed .font-label-md,
+  header.fixed .font-headline-sm {
+    font-size: 13px !important;
+  }
+
+  .pl-72 main, .pl-64 main, [class*="pl-72"] main, [class*="pl-64"] main {
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+    padding-top: 4.75rem !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  h1.font-headline-lg, .text-headline-lg {
+    font-size: 20px !important;
+    line-height: 28px !important;
+  }
+
+  h2.font-headline-md, .text-headline-md {
+    font-size: 17px !important;
+    line-height: 24px !important;
+  }
+
+  .grid-cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  #admin-alert-banner {
+    padding: 1rem !important;
+  }
+
+  .gap-gutter {
+    gap: 1rem !important;
+  }
+}
+
+/* Mobile Navigation Backdrop */
+.lk-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 31, 58, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 99990;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lk-mobile-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobile Toggle Hamburger Button */
+.lk-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(219, 234, 254, 0.72);
+  backdrop-filter: blur(10px);
+  color: #2563EB;
+  border: 1px solid rgba(147, 197, 253, 0.65);
+  cursor: pointer;
+  margin-right: 8px;
+  flex-shrink: 0;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.lk-mobile-toggle:hover {
+  background: rgba(191, 219, 254, 0.85);
+}
+
+.lk-mobile-toggle:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 1024px) {
+  .lk-mobile-toggle {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   INTERACTIVE BLUE GLASSMORPHISM: Animations, Micro-Interactions & Depth
+   ========================================================================== */
+
+:root {
+  --lk-scroll-y: 0px;
+}
+
+/* 1. Interactive Ambient Background Orbs & Parallax Glass */
+.lk-ambient-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lk-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  will-change: transform;
+  animation: lkAmbientDrift 16s ease-in-out infinite alternate;
+}
+
+.lk-ambient-orb-1 {
+  width: 340px;
+  height: 340px;
+  top: -60px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(37, 99, 235, 0.08) 70%, transparent 100%);
+  transform: translate3d(0, calc(var(--lk-scroll-y) * 0.08), 0);
+}
+
+.lk-ambient-orb-2 {
+  width: 400px;
+  height: 400px;
+  top: 28%;
+  right: -110px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(56, 189, 248, 0.08) 70%, transparent 100%);
+  animation-delay: -6s;
+  transform: translate3d(0, calc(var(--lk-scroll-y) * -0.06), 0);
+}
+
+.lk-ambient-glass-decor {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.06);
+  animation: lkFloatSlow 9s ease-in-out infinite;
+}
+
+main, footer {
+  position: relative;
+}
+
+@keyframes lkAmbientDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, 18px, 0) scale(1.05); }
+  100% { transform: translate3d(-16px, 28px, 0) scale(0.98); }
+}
+
+@keyframes lkFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lkFloatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes lkFloatReverse {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+
+@keyframes lkModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lkToastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes lkSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Staggered Hero Entrance */
+.lk-stagger-1 { animation: lkFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+.lk-stagger-2 { animation: lkFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+.lk-stagger-3 { animation: lkFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+.lk-stagger-4 { animation: lkFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+.lk-stagger-5 { animation: lkFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+
+.lk-float {
+  animation: lkFloatSlow 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lk-float-reverse {
+  animation: lkFloatReverse 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll Reveal via Intersection Observer */
+.lk-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lk-reveal.lk-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 2. Interactive Navbar */
+header.fixed {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease !important;
+}
+
+header.fixed.lk-scrolled {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  box-shadow: 0 12px 36px rgba(11, 31, 58, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+header nav a {
+  position: relative;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563EB, #38BDF8);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header nav a:hover::after,
+header nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* 3. Interactive Service Cards */
+.lk-service-card {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+  cursor: pointer;
+}
+
+.lk-service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow: 0 20px 44px -10px rgba(37, 99, 235, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+.lk-service-card:hover .lk-service-icon {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+
+.lk-service-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+/* 4. Interactive Buttons */
+button,
+a[class*="bg-primary"],
+a[class*="bg-gradient"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:not(:disabled):active,
+a[class*="bg-primary"]:active,
+a[class*="bg-gradient"]:active {
+  transform: scale(0.97);
+}
+
+button.bg-primary:hover,
+button.bg-primary-container:hover,
+a.bg-primary:hover,
+a.bg-primary-container:hover,
+.lk-btn-glow:hover {
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.36), 0 0 0 1px rgba(56, 189, 248, 0.45) !important;
+  transform: translateY(-1px);
+}
+
+button:disabled,
+button[disabled] {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.lk-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 9999px;
+  animation: lkSpin 0.7s linear infinite;
+}
+
+/* 5. Dashboard & Admin Micro-Interactions */
+aside nav a {
+  position: relative;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+aside nav a:hover {
+  transform: translateX(3px);
+}
+
+aside nav a[aria-current="page"]::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 20%;
+  bottom: 20%;
+  width: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #38BDF8, #2563EB);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(219, 234, 254, 0.45) !important;
+}
+
+/* Modal Smooth Transition */
+.fixed.inset-0 > div:not(.lk-ambient-orb) {
+  animation: lkModalScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 6. Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lk-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

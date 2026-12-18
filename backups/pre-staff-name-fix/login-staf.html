@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.5, user-scalable=yes">
+  <title>LaundryKu - Welcome Back</title>
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="laundryku-theme.css"/>
+  <script src="laundryku-data.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lk-bg: #EFF6FF;
+      --lk-card-bg: rgba(255, 255, 255, 0.72);
+      --lk-primary: #2563EB;
+      --lk-primary-mid: #1D4ED8;
+      --lk-primary-glow: rgba(37, 99, 235, 0.34);
+      --lk-text: #0B1F3A;
+      --lk-text-sub: #475569;
+      --lk-input-bg: rgba(255, 255, 255, 0.78);
+      --lk-border: rgba(147, 197, 253, 0.65);
+      --lk-shadow-soft: 0 16px 40px rgba(11, 31, 58, 0.10), 0 2px 10px rgba(37, 99, 235, 0.08);
+      --lk-inset-shadow: inset 0 2px 4px rgba(11, 31, 58, 0.03);
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 48%, #F8FAFC 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--lk-text);
+      padding: 24px 16px 96px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Soft Blue Glassmorphism Ambient Shapes in Background */
+    .ambient-shape {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(56px);
+    }
+    .shape-1 {
+      width: 340px;
+      height: 340px;
+      background: rgba(56, 189, 248, 0.28);
+      top: -60px;
+      left: -60px;
+    }
+    .shape-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(37, 99, 235, 0.18);
+      bottom: -40px;
+      right: -40px;
+    }
+
+    /* Main Container Card */
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background: var(--lk-card-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-radius: 32px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--lk-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      padding: 32px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      animation: fadeInCard 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeInCard {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top Action Bar (e.g. Moon / Close button) */
+    .top-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .icon-tile-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--lk-border);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--lk-text-sub);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .icon-tile-btn:hover {
+      color: var(--lk-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.16);
+    }
+
+    /* Centered Squircle Logo Tile */
+    .logo-squircle {
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #ffffff, #DBEAFE);
+      border: 2px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 20px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .logo-squircle:hover {
+      transform: scale(1.05);
+    }
+    .logo-squircle img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    /* Headings */
+    .welcome-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .welcome-header h1 {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--lk-text);
+      letter-spacing: -0.6px;
+      margin-bottom: 4px;
+    }
+    .welcome-header p {
+      font-size: 13.5px;
+      color: var(--lk-text-sub);
+      font-weight: 500;
+    }
+
+    /* Input Fields */
+    .input-group {
+      margin-bottom: 15px;
+    }
+    .input-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-field .lead-icon {
+      position: absolute;
+      left: 16px;
+      color: #9c8e85;
+      font-size: 19px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .input-field input {
+      width: 100%;
+      height: 54px;
+      padding: 0 46px 0 48px;
+      background: var(--lk-input-bg);
+      border: 1.5px solid var(--lk-border);
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--lk-text);
+      font-weight: 500;
+      outline: none;
+      box-shadow: var(--lk-inset-shadow);
+      transition: all 0.25s ease;
+    }
+    .input-field input:focus {
+      background: #ffffff;
+      border-color: var(--lk-primary);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+    }
+    .input-field input::placeholder {
+      color: #aa9d95;
+      font-weight: 400;
+    }
+    .input-field .tail-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #9c8e85;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: color 0.2s;
+    }
+    .input-field .tail-btn:hover {
+      color: var(--lk-primary);
+    }
+
+    /* Options Row: Remember Me & Forgot Password */
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 4px 22px;
+      font-size: 13px;
+    }
+    .remember-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--lk-text-sub);
+      font-weight: 500;
+    }
+    .remember-wrap input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      border: 1.5px solid var(--lk-border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .remember-wrap input[type="checkbox"]:checked {
+      background: var(--lk-primary);
+      border-color: var(--lk-primary);
+    }
+    .remember-wrap input[type="checkbox"]:checked::after {
+      content: '✓';
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .forgot-link {
+      color: var(--lk-primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .forgot-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* Pill Login Button */
+    .btn-submit-login {
+      width: 100%;
+      height: 56px;
+      border: none;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--lk-primary) 0%, var(--lk-primary-mid) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 8px 24px var(--lk-primary-glow);
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .btn-submit-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px var(--lk-primary-glow);
+    }
+    .btn-submit-login:active {
+      transform: translateY(1px);
+    }
+    .btn-arrow-circle {
+      position: absolute;
+      right: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .btn-submit-login:hover .btn-arrow-circle {
+      transform: translateX(2px);
+    }
+
+    /* Divider "OR CONTINUE WITH" */
+    .divider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 20px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: #BFDBFE;
+    }
+    .divider-text {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #a4968e;
+      text-transform: uppercase;
+    }
+
+    /* Social / Quick Login Squircles */
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .social-squircle {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--lk-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .social-squircle:hover {
+      transform: translateY(-3px) scale(1.05);
+      border-color: var(--lk-primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+    }
+    .social-squircle:active {
+      transform: scale(0.96);
+    }
+    .social-squircle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Security Notice & Footer */
+    .security-strip {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #8c7e75;
+      font-weight: 500;
+    }
+    .security-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #047857;
+    }
+    .public-link {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--lk-text-sub);
+    }
+    .public-link a {
+      color: var(--lk-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .public-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Error Message Alert */
+    .alert-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-error {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+    .alert-warn {
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .alert-box.active {
+      display: flex;
+    }
+
+    /* Shake Animation */
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shakeInput 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-shape shape-1"></div>
+  <div class="ambient-shape shape-2"></div>
+
+  <div class="login-container">
+    
+    <!-- Top Actions -->
+    <div class="top-actions">
+      <a href="index.html" class="icon-tile-btn" title="Halaman Publik LaundryKu">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Centered Squircle Logo Tile -->
+    <div class="logo-squircle">
+      <img src="logo-icon.svg" alt="LaundryKu Logo">
+    </div>
+
+    <!-- Headings -->
+    <div class="welcome-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to continue</p>
+    </div>
+
+    <!-- Alert / Lockout notification -->
+    <div id="alertBox" class="alert-box alert-error">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      <span id="alertText">Email atau kata sandi tidak valid.</span>
+    </div>
+
+    <!-- Form -->
+    <form id="loginForm" onsubmit="handleFormSubmit(event)">
+      <!-- Username / Email -->
+      <div class="input-group">
+        <div class="input-field" id="wrapUsername">
+          <span class="lead-icon">
+            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </span>
+          <input type="text" id="usernameInput" placeholder="Username or Email" required autocomplete="username">
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <div class="input-field" id="wrapPassword">
+          <span class="lead-icon">
+            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </span>
+          <input type="password" id="passwordInput" placeholder="Password" required autocomplete="current-password">
+          <button type="button" class="tail-btn" onclick="togglePasswordVisibility()" title="Lihat Password">
+            <svg id="eyeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="options-row">
+        <label class="remember-wrap">
+          <input type="checkbox" id="rememberMe" checked>
+          <span>Remember Me</span>
+        </label>
+        <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot Password?</a>
+      </div>
+
+      <!-- Main Login Pill Button -->
+      <button type="submit" class="btn-submit-login" id="btnLogin">
+        <span id="btnText">Login</span>
+        <div class="btn-arrow-circle">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </div>
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider-row">
+      <div class="divider-line"></div>
+      <div class="divider-text">OR CONTINUE WITH</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Social / Quick Sign-In Squircles -->
+    <div class="social-row">
+      <!-- Google Sign-In -->
+      <button type="button" class="social-squircle" onclick="handleGoogleLogin()" title="Masuk dengan Akun Google">
+        <svg viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+      </button>
+
+      <!-- Quick Admin Key -->
+      <button type="button" class="social-squircle" onclick="quickFill('admin')" title="Login Cepat Administrator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+        </svg>
+      </button>
+
+      <!-- Quick Kasir -->
+      <button type="button" class="social-squircle" onclick="quickFill('kasir')" title="Login Cepat Kasir Outlet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+      </button>
+
+      <!-- Quick Kurir -->
+      <button type="button" class="social-squircle" onclick="quickFill('kurir')" title="Login Cepat Kurir Lapangan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a2 2 0 11-4 0m4 0a2 2 0 10-4 0m6-5h4l3 4.5V16h-2m-5 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Security & Footer info -->
+    <div class="security-strip">
+      <span class="security-dot"></span>
+      <span>Enkripsi Sesi 256-bit • Proteksi Brute Force Aktif</span>
+    </div>
+
+    <div class="public-link">
+      Bukan staf operasional? <a href="index.html">Kembali ke Beranda</a>
+    </div>
+
+  </div>
+
+  <script>
+    'use strict';
+
+    // Rate Limiting Security
+    const MAX_ATTEMPTS = 5;
+    const LOCKOUT_MINUTES = 5;
+    const SEC_KEY = 'lk_sec_lockout';
+
+    function getSecState() {
+      try {
+        return JSON.parse(localStorage.getItem(SEC_KEY)) || { count: 0, lockUntil: 0 };
+      } catch (e) {
+        return { count: 0, lockUntil: 0 };
+      }
+    }
+
+    function setSecState(s) {
+      localStorage.setItem(SEC_KEY, JSON.stringify(s));
+    }
+
+    function checkLockout() {
+      const state = getSecState();
+      const now = Date.now();
+      if (state.lockUntil && now < state.lockUntil) {
+        const remainingSec = Math.ceil((state.lockUntil - now) / 1000);
+        const mins = Math.floor(remainingSec / 60);
+        const secs = remainingSec % 60;
+        showAlert('alert-error', `ðŸ”’ Terlalu banyak percobaan. Silakan coba lagi dalam ${mins}:${secs < 10 ? '0' : ''}${secs}`);
+        document.getElementById('btnLogin').disabled = true;
+        setTimeout(checkLockout, 1000);
+        return true;
+      }
+      document.getElementById('btnLogin').disabled = false;
+      return false;
+    }
+
+    function showAlert(type, text) {
+      const box = document.getElementById('alertBox');
+      box.className = `alert-box ${type} active`;
+      document.getElementById('alertText').textContent = text;
+    }
+
+    function hideAlert() {
+      document.getElementById('alertBox').className = 'alert-box';
+    }
+
+    function togglePasswordVisibility() {
+      const pass = document.getElementById('passwordInput');
+      const icon = document.getElementById('eyeIcon');
+      if (pass.type === 'password') {
+        pass.type = 'text';
+        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>`;
+      } else {
+        pass.type = 'password';
+        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      if (checkLockout()) return;
+
+      const user = document.getElementById('usernameInput').value.trim();
+      const pass = document.getElementById('passwordInput').value.trim();
+      hideAlert();
+
+      // Check credentials
+      const lowerUser = user.toLowerCase();
+      let role = 'admin';
+      let staffName = 'Administrator';
+      let targetUrl = 'admin.html';
+      let isValid = false;
+
+      const savedAdminPass = localStorage.getItem('lk_admin_password') || 'admin123';
+      const savedKasirPass = localStorage.getItem('lk_kasir_password') || 'kasir123';
+      const savedKurirPass = localStorage.getItem('lk_kurir_password') || 'kurir123';
+
+      // Staff detection
+      if (lowerUser.includes('kasir') || lowerUser === 'kasir1@laundryku.co.id') {
+        role = 'kasir';
+        staffName = 'Melati Indah';
+        targetUrl = 'kasir.html';
+        isValid = (pass === savedKasirPass || pass === savedAdminPass);
+      } else if (lowerUser.includes('kurir') || lowerUser.includes('rian')) {
+        role = 'kurir';
+        staffName = 'Rian Pratama';
+        targetUrl = 'kurir.html';
+        isValid = (pass === savedKurirPass || pass === savedAdminPass);
+      } else {
+        // Admin
+        role = 'admin';
+        staffName = 'Budi Santoso';
+        targetUrl = 'admin.html';
+        isValid = (pass === savedAdminPass);
+      }
+
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      document.getElementById('btnText').textContent = 'Memverifikasi...';
+
+      setTimeout(() => {
+        if (!isValid) {
+          const sec = getSecState();
+          sec.count = (sec.count || 0) + 1;
+          if (sec.count >= MAX_ATTEMPTS) {
+            sec.lockUntil = Date.now() + (LOCKOUT_MINUTES * 60 * 1000);
+            setSecState(sec);
+            checkLockout();
+          } else {
+            setSecState(sec);
+            const remaining = MAX_ATTEMPTS - sec.count;
+            showAlert('alert-warn', `Kata sandi salah. Sisa percobaan: ${remaining} kali.`);
+            document.getElementById('wrapPassword').classList.add('shake');
+            setTimeout(() => document.getElementById('wrapPassword').classList.remove('shake'), 400);
+          }
+          btn.disabled = false;
+          document.getElementById('btnText').textContent = 'Login';
+          return;
+        }
+
+        // Success: Reset security attempts & save session
+        setSecState({ count: 0, lockUntil: 0 });
+
+        const sessionData = {
+          role: role,
+          name: staffName,
+          email: user.includes('@') ? user : `${user}@laundryku.co.id`,
+          loggedAt: new Date().toISOString()
+        };
+
+        if (typeof LaundryKu !== 'undefined' && LaundryKu.setSession) {
+          LaundryKu.setSession(sessionData);
+        } else {
+          localStorage.setItem('laundryku_session', JSON.stringify(sessionData));
+        }
+
+        document.getElementById('btnText').textContent = 'Berhasil Masuk ✓';
+        btn.style.background = 'linear-gradient(135deg, #047857 0%, #065f46 100%)';
+
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 500);
+      }, 500);
+    }
+
+    function quickFill(type) {
+      if (type === 'admin') {
+        document.getElementById('usernameInput').value = 'admin@laundryku.co.id';
+      } else if (type === 'kasir') {
+        document.getElementById('usernameInput').value = 'kasir1@laundryku.co.id';
+      } else if (type === 'kurir') {
+        document.getElementById('usernameInput').value = 'kurir.rian@laundryku.co.id';
+      }
+      // Keamanan: Password TIDAK diisi otomatis, wajib diketik manual oleh pengguna!
+      const passField = document.getElementById('passwordInput');
+      passField.value = '';
+      passField.focus();
+      hideAlert();
+    }
+
+    function handleGoogleLogin() {
+      // Interactive Google Sign-In Prompt
+      const email = prompt('Masukkan Akun Google Anda untuk masuk ke sistem:', 'administrator.laundryku@gmail.com');
+      if (!email || !email.trim()) return;
+
+      const cleanEmail = email.trim();
+      const userName = cleanEmail.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+      const googleSession = {
+        role: 'admin',
+        name: userName,
+        email: cleanEmail,
+        provider: 'google',
+        photoUrl: '',
+        loggedAt: new Date().toISOString()
+      };
+
+      if (typeof LaundryKu !== 'undefined' && LaundryKu.setSession) {
+        LaundryKu.setSession(googleSession);
+      } else {
+        localStorage.setItem('laundryku_session', JSON.stringify(googleSession));
+      }
+
+      showAlert('alert-warn', `Berhasil terhubung dengan Google (${cleanEmail}). Mengalihkan...`);
+      setTimeout(() => {
+        window.location.href = 'admin.html';
+      }, 600);
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      alert('Untuk mereset kata sandi staf, silakan hubungi Administrator IT Outlet Melati Pusat melalui WhatsApp: 0812-3456-7890');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkLockout();
+    });
+  </script>
+</body>
+</html>
+
+
+

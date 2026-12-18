@@ -1,0 +1,14 @@
+{
+  "name": "laundryku-backend",
+  "version": "1.0.0",
+  "description": "LaundryKu Web Server & Database REST API (MySQL / PostgreSQL / Local JSON)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "mysql2": "^3.11.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

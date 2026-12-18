@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none" class="h-10 w-auto">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <linearGradient id="iceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2563EB" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Logo Mark Icon Container -->
+  <g transform="translate(6, 6)" filter="url(#softShadow)">
+    <rect width="52" height="52" rx="14" fill="url(#blueGrad)" />
+    <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="13.25" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" />
+
+    <!-- Top control bar line & buttons -->
+    <circle cx="14" cy="12" r="2.5" fill="#38BDF8" />
+    <circle cx="22" cy="12" r="2" fill="#ffffff" opacity="0.85" />
+    <circle cx="28" cy="12" r="2" fill="#ffffff" opacity="0.85" />
+    <line x1="36" y1="12" x2="44" y2="12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Outer Drum Ring -->
+    <circle cx="26" cy="32" r="15" stroke="url(#iceGrad)" stroke-width="2.5" fill="#0B1F3A" opacity="0.95" />
+
+    <!-- Inner Washing Water Wave & Bubbles -->
+    <path d="M 16 33 Q 21 28 26 33 T 36 33 A 10 10 0 0 1 16 33 Z" fill="url(#waterGrad)" opacity="0.95"/>
+    <circle cx="21" cy="28" r="2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="29" cy="27" r="1.5" fill="#ffffff" opacity="0.9"/>
+    <circle cx="25" cy="37" r="1.5" fill="#2563EB" opacity="0.85"/>
+
+    <!-- Sparkle clean star on top right -->
+    <path d="M 44 8 Q 44 14 49 14 Q 44 14 44 20 Q 44 14 39 14 Q 44 14 44 8 Z" fill="#E0F2FE"/>
+  </g>
+
+  <!-- Typography Brand Name -->
+  <g transform="translate(72, 37)">
+    <text font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5" fill="#0B1F3A">
+      Laundry<tspan fill="#2563EB">Ku</tspan>
+    </text>
+  </g>
+
+  <!-- Tagline Subtitle -->
+  <g transform="translate(74, 51)">
+    <text font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="9" letter-spacing="1.8" fill="#0284C7" text-transform="uppercase">
+      EXPRESS &amp; PREMIUM CARE
+    </text>
+  </g>
+</svg>

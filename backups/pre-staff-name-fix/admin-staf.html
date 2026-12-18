@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="id"><head>
+<title>LaundryKu - Admin Staf</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.5, user-scalable=yes"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors": {"inverse-on-surface": "#F8FAFC", "error": "#DC2626", "secondary": "#0284C7", "on-error": "#ffffff", "on-primary-fixed": "#0B1F3A", "on-secondary-fixed": "#0B1F3A", "outline-variant": "rgba(255, 255, 255, 0.65)", "surface-dim": "#DCEAFE", "primary-fixed-dim": "#BFDBFE", "surface": "#EFF6FF", "on-tertiary-fixed-variant": "#065F46", "on-tertiary-fixed": "#064E3B", "tertiary-fixed-dim": "#A7F3D0", "surface-variant": "#E0EEFF", "error-container": "#FEE2E2", "background": "#EEF5FF", "on-tertiary-container": "#064E3B", "surface-container-lowest": "rgba(255, 255, 255, 0.72)", "inverse-primary": "#38BDF8", "primary": "#2563EB", "surface-container-highest": "rgba(147, 197, 253, 0.45)", "surface-container-low": "rgba(255, 255, 255, 0.48)", "primary-container": "#1D4ED8", "primary-fixed": "#DBEAFE", "on-secondary-container": "#ffffff", "on-primary-container": "#ffffff", "on-surface": "#0B1F3A", "on-secondary-fixed-variant": "#0369A1", "tertiary-container": "#D1FAE5", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "outline": "#64748B", "on-primary-fixed-variant": "#1E40AF", "inverse-surface": "#0B1F3A", "secondary-fixed-dim": "#BAE6FD", "surface-container-high": "rgba(191, 219, 254, 0.52)", "on-surface-variant": "#475569", "on-primary": "#ffffff", "on-error-container": "#991B1B", "tertiary": "#059669", "secondary-container": "#2563EB", "tertiary-fixed": "#D1FAE5", "on-background": "#0B1F3A", "secondary-fixed": "#E0F2FE", "surface-container": "rgba(219, 234, 254, 0.55)", "surface-tint": "#2563EB", "surface-bright": "#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","gutter-mobile":"1rem","margin-mobile":"1rem","space-xl":"2.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem","gutter":"1.5rem","margin":"2rem"},"fontFamily":{"body-sm":["Inter"],"label-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-sm":["Inter"],"label-lg":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"]},"fontSize":{"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}}</script><link rel="stylesheet" href="laundryku-theme.css"/>
+<script src="laundryku-data.js"></script>
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg"/>
+</head><body class="bg-background font-body-md text-on-surface antialiased" style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><img src="logo-icon.svg" alt="LaundryKu" class="w-9 h-9 object-contain rounded-xl shadow-sm"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary leading-none">LaundryKu</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Express Management</span></div></div><span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm tracking-wide">Admin</span></div><div class="px-space-md py-space-sm"><div class="px-space-sm pb-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Menu Navigasi</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-label-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="admin.html"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="manajemen-pesanan" href="admin-pesanan.html"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-label-lg text-label-lg">Manajemen Pesanan</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="layanan-dan-voucher" href="admin-layanan.html"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span class="font-label-lg text-label-lg">Layanan & Voucher</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg transition-all bg-primary-container text-on-primary font-label-lg shadow-sm" data-path="manajemen-staf" href="admin-staf.html"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-label-lg text-label-lg">Manajemen Staf</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portal-kasir" href="kasir.html"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span class="font-label-lg text-label-lg">Portal Kasir</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portal-kurir" href="kurir.html"><span class="material-symbols-outlined text-[20px]">two_wheeler</span><span class="font-label-lg text-label-lg">Portal Kurir</span></a></nav></div></div><div class="p-space-md flex flex-col gap-space-sm"><div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Sistem Cloud</span><span class="w-2 h-2 rounded-full bg-tertiary-container"></span></div><span class="font-label-md text-label-md text-on-surface font-semibold">V 2.4 Enterprise</span></div><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="logout" href="login-staf.html"><span class="material-symbols-outlined text-[20px]">logout</span><span class="font-label-lg text-label-lg font-semibold">Keluar Sistem</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md"><span>Admin</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-primary font-semibold">Panel Operasional</span></div><span class="w-px h-4 bg-outline-variant"></span><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">Outlet Melati Pusat - Buka</span></div></div><div class="flex items-center gap-space-md"><div class="relative flex items-center justify-center"><button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></div><span class="w-px h-6 bg-outline-variant"></span><div class="flex items-center gap-space-md py-1 px-space-sm rounded-full bg-surface-container-low"><div class="flex flex-col text-right pl-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Budi Santoso</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">admin@laundryku.co.id</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-background px-space-lg py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="inline-flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold tracking-wider uppercase">Hak Akses Internal</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Khusus Administrator Outlet</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Manajemen Akun Staf Operasional</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Kelola hak akses, tambah staf baru (Kasir &amp; Kurir), atur status aktif/nonaktif, dan atur ulang kata sandi.</p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#0B1F3A] text-white font-label-lg text-label-lg shadow-[0_8px_22px_rgba(37,99,235,0.28)] border border-white/30 transition-all active:scale-[0.98] lk-btn-glow" onclick="focusStaffForm()" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>+ Tambah Staf Baru</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<div class="p-space-lg rounded-2xl lk-glass-strong card-hover-blue flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-[#38BDF8]/15 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Total Staf Terdaftar</span>
+<div class="w-9 h-9 rounded-xl bg-[#DBEAFE]/80 border border-white/70 flex items-center justify-center text-[#2563EB] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold leading-none">0</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Orang</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-1.5 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Otorisasi Sistem Aktif</span>
+</div>
+</div>
+<div class="p-space-lg rounded-2xl lk-glass-strong card-hover-blue flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-400/15 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Kasir Outlet</span>
+<div class="w-9 h-9 rounded-xl bg-[#D1FAE5]/80 border border-white/70 flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">point_of_sale</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold leading-none">0</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Staf Meja Depan</span>
+</div>
+<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-sm text-body-sm line-clamp-1">
+        Verifikasi bayar QRIS &amp; Tunai fisik
+      </div>
+</div>
+<div class="p-space-lg rounded-2xl lk-glass-strong card-hover-blue flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-[#2563EB]/15 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Kurir Ekspedisi</span>
+<div class="w-9 h-9 rounded-xl bg-[#E0F2FE]/85 border border-white/70 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold leading-none">0</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Armada Penjemput</span>
+</div>
+<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-sm text-body-sm line-clamp-1">
+        Penjemputan, antar, &amp; live GPS
+      </div>
+</div>
+<div class="p-space-lg rounded-2xl lk-glass-strong card-hover-blue flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-[#38BDF8]/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Staf Aktif Hari Ini</span>
+<div class="w-9 h-9 rounded-xl bg-[#DBEAFE]/80 border border-white/70 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-bold leading-none">0</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Sedang Online</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="text-tertiary font-semibold" id="activeStaffSummaryText">Aktif di Outlet</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="lk-glass-strong rounded-2xl overflow-hidden">
+<div class="p-space-md md:p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-low/40">
+<div class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg">
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all" id="btn-filter-all" onclick="filterStaff('all')" type="button">
+              Semua (8)
+            </button>
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" id="btn-filter-kasir" onclick="filterStaff('kasir')" type="button">
+              Kasir (3)
+            </button>
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" id="btn-filter-kurir" onclick="filterStaff('kurir')" type="button">
+              Kurir (5)
+            </button>
+</div>
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-md font-body-md shadow-inner focus:outline-none focus:bg-surface-container-lowest" id="staffSearchInput" onkeyup="searchStaffTable()" placeholder="Cari nama, email, HP..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="staffTable">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md tracking-wider uppercase">
+<th class="py-3 px-space-md">Staf &amp; Kontak</th>
+<th class="py-3 px-space-md">Akses Role</th>
+<th class="py-3 px-space-md">Wilayah / Shift</th>
+<th class="py-3 px-space-md">Status</th>
+<th class="py-3 px-space-md text-right">Tindakan Admin</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-body-md font-body-md" id="staffTableBody">
+</tbody>
+</table>
+</div>
+<div class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="staffCountLabel">Menampilkan <span class="font-semibold text-on-surface" id="staffCountShown">0</span> staf terdaftar</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container disabled:opacity-50" disabled="" type="button">Sebelumnya</button>
+<span class="px-3 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold">1</span>
+<button class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container" type="button">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container" type="button">Selanjutnya</button>
+</div>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Kebijakan Privasi Akun &amp; Pelanggan</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">
+              Pelanggan tidak memiliki akun dan tidak dapat login ke sistem. Akun aplikasi staf sepenuhnya dipelihara oleh Administrator. Semua riwayat login &amp; tindakan transaksional tercatat di audit log server.
+            </p>
+</div>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+            Standar ISO 27001
+          </span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-space-md lg:sticky lg:top-20 pb-24 lg:pb-0">
+<div class="lk-glass-strong p-space-lg rounded-2xl flex flex-col gap-space-md" id="staffFormContainer">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="formTitle">Tambah Akun Staf Baru</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="formSubtitle">Buat akses resmi kasir / kurir outlet</span>
+</div>
+<button class="hidden px-2.5 py-1 rounded-lg bg-[#DBEAFE] text-[#2563EB] hover:bg-[#BFDBFE] font-label-sm text-label-sm font-semibold transition-colors" id="resetFormBtn" onclick="cancelEditStaff()" type="button">
+            Batal Edit
+          </button>
+</div>
+<form class="flex flex-col gap-space-md" id="staffForm" onsubmit="handleFormSubmit(event)">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Nama Lengkap Staf <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">person</span>
+<input class="w-full h-[42px] pl-9 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-lowest" id="inputNama" placeholder="Contoh: Siti Rahmawati" required="" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Username / Email Staf <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">alternate_email</span>
+<input class="w-full h-[42px] pl-9 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-lowest" id="inputEmail" placeholder="kasir.nama@laundryku.co.id" required="" type="email">
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant">Digunakan sebagai identitas autentikasi login staf</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Nomor HP / WhatsApp Aktif <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">call</span>
+<input class="w-full h-[42px] pl-9 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md font-mono shadow-inner focus:outline-none focus:bg-surface-container-lowest" id="inputPhone" placeholder="0812-xxxx-xxxx" required="" type="tel">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Wilayah / Shift / Kendaraan</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">location_on</span>
+<input class="w-full h-[42px] pl-9 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-lowest" id="inputArea" placeholder="Contoh: Outlet Pusat / Rute Selatan" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface">Pilih Peran &amp; Hak Akses <span class="text-error">*</span></label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<label class="relative flex flex-col p-space-md rounded-xl cursor-pointer bg-white/55 border border-white/80 hover:border-[#93C5FD] has-[:checked]:bg-[#DBEAFE]/80 has-[:checked]:border-[#2563EB] has-[:checked]:shadow-sm transition-all">
+<input checked="" class="peer sr-only" name="staffRole" type="radio" value="kasir">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Kasir</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">point_of_sale</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Verifikasi bayar QRIS &amp; Tunai</span>
+</label>
+<label class="relative flex flex-col p-space-md rounded-xl cursor-pointer bg-white/55 border border-white/80 hover:border-[#93C5FD] has-[:checked]:bg-[#DBEAFE]/80 has-[:checked]:border-[#2563EB] has-[:checked]:shadow-sm transition-all">
+<input class="peer sr-only" name="staffRole" type="radio" value="kurir">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Kurir</span>
+<span class="material-symbols-outlined text-[18px] text-primary">two_wheeler</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tugas antar-jemput &amp; GPS</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-1" id="passwordGroup">
+<label class="font-label-md text-label-md text-on-surface">Kata Sandi Awal <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+<input class="w-full h-[42px] pl-9 pr-10 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-lowest" id="inputPassword" placeholder="Minimal 8 karakter" required="" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface" onclick="togglePasswordVisibility('inputPassword', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">security</span>
+<p class="font-body-sm text-body-sm leading-tight">
+              Admin tidak dapat melihat kata sandi staf dalam teks polos setelah tersimpan. Gunakan fitur Reset Password jika staf lupa.
+            </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-2.5 mt-space-xs">
+<button class="hidden sm:w-auto px-4 py-2.5 rounded-xl bg-white/75 hover:bg-white text-[#0B1F3A] border border-[#BFDBFE] font-label-lg text-label-lg font-semibold transition-all" id="cancelEditBtn" onclick="cancelEditStaff()" type="button">
+Batal
+</button>
+<button class="flex-1 py-2.5 px-space-md rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#0B1F3A] text-white font-label-lg text-label-lg shadow-sm transition-all active:scale-[0.99] flex items-center justify-center gap-space-xs lk-btn-glow" id="submitBtn" type="submit">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span id="submitBtnText">Simpan &amp; Daftarkan Akun Staf</span>
+</button>
+</div>
+</form>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low/70 flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px]">admin_panel_settings</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Pendaftaran &amp; perubahan staf diawasi oleh <strong>Super Admin LaundryKu</strong>.
+        </span>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-space-md bg-inverse-surface/40 backdrop-blur-sm overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-200" id="resetModal" onclick="if(event.target===this) closeResetModal()">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl shadow-2xl p-space-lg flex flex-col gap-space-md transform scale-95 transition-transform duration-200 my-auto max-h-[85vh] overflow-y-auto overscroll-contain" id="resetModalCard">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">lock_reset</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Reset Password Staf</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Generate password acak aman</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high" onclick="closeResetModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Target Akun:</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold" id="modalStaffName">Rian Hidayat</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Email:</span>
+<span class="font-body-sm text-body-sm font-mono text-primary" id="modalStaffEmail">kurir.rian@laundryku.co.id</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">WhatsApp:</span>
+<span class="font-body-sm text-body-sm font-mono text-on-surface-variant" id="modalStaffPhone">0812-9876-5432</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface">Kata Sandi Baru Sementara</label>
+<div class="relative flex items-center">
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container font-mono text-on-surface font-semibold text-body-lg pr-24 focus:outline-none" id="generatedPassword" readonly="" type="text" value="Lndr-Ku#9821">
+<button class="absolute right-2 px-2.5 py-1 rounded bg-surface-container-lowest text-primary hover:bg-surface-container-high font-label-sm text-label-sm flex items-center gap-1 shadow-sm" onclick="generateNewRandomPassword()" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+            Acak
+          </button>
+</div>
+<span class="font-body-sm text-body-sm text-outline">Staf akan diminta memperbarui sandi saat pertama login.</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center gap-space-sm">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0" id="sendWhatsappCheck" type="checkbox">
+<label class="font-body-sm text-body-sm text-on-surface cursor-pointer select-none" for="sendWhatsappCheck">
+          Kirim kredensial baru langsung via WhatsApp Staf
+        </label>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container" onclick="closeResetModal()" type="button">
+          Batal
+        </button>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container flex items-center gap-1.5" onclick="confirmResetPassword()" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+          Reset &amp; Kirim Sandi
+        </button>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-space-sm px-space-md py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toastNotification">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed" id="toastIcon">check_circle</span>
+<span class="font-label-md text-label-md" id="toastMessage">Tindakan berhasil dilakukan</span>
+</div>
+</div>
+<script>
+  function showToast(message, isSuccess = true) {
+    const toast = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
+    
+    toastMessage.textContent = message;
+    toastIcon.textContent = isSuccess ? 'check_circle' : 'info';
+    toastIcon.className = isSuccess 
+      ? 'material-symbols-outlined text-[20px] text-tertiary-fixed'
+      : 'material-symbols-outlined text-[20px] text-secondary-fixed';
+      
+    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+    setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+    }, 3200);
+  }
+
+  function filterStaff(role) {
+    const rows = document.querySelectorAll('#staffTableBody tr');
+    const btnAll = document.getElementById('btn-filter-all');
+    const btnKasir = document.getElementById('btn-filter-kasir');
+    const btnKurir = document.getElementById('btn-filter-kurir');
+    
+    [btnAll, btnKasir, btnKurir].forEach(b => {
+      b.className = 'px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all';
+    });
+
+    if (role === 'all') {
+      btnAll.className = 'px-space-md py-1.5 rounded-md font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all';
+    } else if (role === 'kasir') {
+      btnKasir.className = 'px-space-md py-1.5 rounded-md font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all';
+    } else if (role === 'kurir') {
+      btnKurir.className = 'px-space-md py-1.5 rounded-md font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all';
+    }
+
+    rows.forEach(row => {
+      const rowRole = row.getAttribute('data-role');
+      if (role === 'all' || rowRole === role) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+    window._activeStaffFilter = role;
+    renderStaffTable(role);
+  }
+
+  function searchStaffTable() {
+    const input = document.getElementById('staffSearchInput');
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll('#staffTableBody tr');
+
+    rows.forEach(row => {
+      const name = row.querySelector('.staff-name').textContent.toLowerCase();
+      const email = row.querySelector('.staff-email').textContent.toLowerCase();
+      const phone = row.querySelector('.staff-phone').textContent.toLowerCase();
+      if (name.includes(filter) || email.includes(filter) || phone.includes(filter)) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function toggleStaffStatus(btn) {
+    const tr = btn.closest('tr');
+    const badge = tr.querySelector('.status-badge');
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const staffName = tr.querySelector('.staff-name').textContent;
+
+    if (icon.textContent === 'toggle_on') {
+      icon.textContent = 'toggle_off';
+      btn.title = 'Aktifkan Akun';
+      badge.className = 'status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-medium';
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Nonaktif';
+      showToast(`Akun ${staffName} dinonaktifkan.`);
+    } else {
+      icon.textContent = 'toggle_on';
+      btn.title = 'Nonaktifkan Akun';
+      badge.className = 'status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-medium';
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Aktif';
+      showToast(`Akun ${staffName} berhasil diaktifkan kembali.`);
+    }
+  }
+
+  function focusStaffForm() {
+    resetStaffForm();
+    const input = document.getElementById('inputNama');
+    input.focus();
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderStaffTable(filterRole) {
+    const list = LaundryKu.getStaff();
+    const tbody = document.getElementById('staffTableBody');
+    if (!tbody) return;
+
+    const kasirList = list.filter(s => s.role === 'kasir');
+    const kurirList = list.filter(s => s.role === 'kurir');
+    const btnAll = document.getElementById('btn-filter-all');
+    const btnKasir = document.getElementById('btn-filter-kasir');
+    const btnKurir = document.getElementById('btn-filter-kurir');
+    if (btnAll) btnAll.textContent = 'Semua (' + list.length + ')';
+    if (btnKasir) btnKasir.textContent = 'Kasir (' + kasirList.length + ')';
+    if (btnKurir) btnKurir.textContent = 'Kurir (' + kurirList.length + ')';
+
+    const display = (typeof filterRole === 'string' && filterRole) ? filterRole : (window._activeStaffFilter || 'all');
+    const filtered = display === 'all' ? list : list.filter(s => s.role === display);
+    const countEl = document.getElementById('staffCountShown');
+    if (countEl) countEl.textContent = filtered.length;
+
+    // Update summary cards with animated counter
+    const cards = document.querySelectorAll('.font-headline-xl.text-on-surface.font-bold');
+    const animCard = (el, val) => {
+      if (!el) return;
+      if (typeof LaundryKu.animateCounter === 'function') LaundryKu.animateCounter(el, val);
+      else el.textContent = val;
+    };
+    if (cards.length >= 1) animCard(cards[0], list.length);
+    if (cards.length >= 2) animCard(cards[1], kasirList.length);
+    if (cards.length >= 3) animCard(cards[2], kurirList.length);
+    const activeList = list.filter(s => (s.status || 'active') === 'active');
+    const onlineCard = document.querySelector('.font-headline-xl.text-primary.font-bold');
+    if (onlineCard) animCard(onlineCard, activeList.length);
+    const sumText = document.getElementById('activeStaffSummaryText');
+    if (sumText) {
+      const aKasir = activeList.filter(s => s.role === 'kasir').length;
+      const aKurir = activeList.filter(s => s.role === 'kurir').length;
+      sumText.textContent = `${aKasir} Kasir • ${aKurir} Armada Aktif`;
+    }
+
+    tbody.innerHTML = filtered.map(s => {
+      const initials = (s.initials || (s.name || '?').split(' ').map(w => w[0]).join('')).toUpperCase().slice(0, 2);
+      const isKasir = s.role === 'kasir';
+      const isAdmin = s.role === 'admin';
+      const isActive = (s.status || 'active') === 'active';
+      const roleBadge = isAdmin
+        ? `<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Administrator</span>`
+        : isKasir
+        ? `<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Kasir Outlet</span>`
+        : `<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>Kurir Ekspedisi</span>`;
+      const statusBadge = isActive
+        ? `<span class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Aktif</span>`
+        : `<span class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Nonaktif</span>`;
+      const toggleIcon = isActive ? 'toggle_on' : 'toggle_off';
+      const toggleTitle = isActive ? 'Nonaktifkan Akun' : 'Aktifkan Akun';
+      const areaInfo = s.vehicle ? s.vehicle : (isKasir ? 'Outlet Pusat' : '-');
+      const escapedName = (s.name||'').replace(/'/g,"\\'");
+      const escapedEmail = (s.email||'').replace(/'/g,"\\'");
+      const escapedPhone = (s.phone||'').replace(/'/g,"\\'");
+      return `<tr class="hover:bg-surface-container-low/60 transition-colors group" data-role="${s.role}" data-id="${s.id||''}">
+        <td class="py-3.5 px-space-md"><div class="flex items-center gap-space-md">
+          <div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shrink-0">${initials}</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-lg text-label-lg text-on-surface font-semibold truncate staff-name">${s.name||'-'}</span>
+            <span class="font-body-sm text-body-sm text-primary staff-email">${s.email||'-'}</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant font-mono staff-phone">${s.phone||'-'}</span>
+          </div>
+        </div></td>
+        <td class="py-3.5 px-space-md">${roleBadge}</td>
+        <td class="py-3.5 px-space-md"><div class="flex flex-col">
+          <span class="font-label-md text-label-md text-on-surface">${s.roleLabel||(isKasir?'Kasir Outlet':'Kurir')}</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">${areaInfo}</span>
+        </div></td>
+        <td class="py-3.5 px-space-md">${statusBadge}</td>
+        <td class="py-3.5 px-space-md text-right"><div class="inline-flex items-center justify-end gap-1">
+          <button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" onclick="editStaffById('${s.id||''}')" title="Edit Akun" type="button"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          <button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" onclick="openResetModal('${escapedName}','${escapedEmail}','${escapedPhone}')" title="Reset Password" type="button"><span class="material-symbols-outlined text-[18px]">lock_reset</span></button>
+          <button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" onclick="toggleStaffStatusById('${s.id||''}',this)" title="${toggleTitle}" type="button"><span class="material-symbols-outlined text-[18px]">${toggleIcon}</span></button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  let editingStaffOriginal = null;
+
+  function editStaffById(id) {
+    const list = LaundryKu.getStaff();
+    const s = list.find(x => x.id === id);
+    if (!s) {
+      showToast('Data staf tidak ditemukan.', true);
+      return;
+    }
+    editingStaffOriginal = { ...s };
+
+    document.getElementById('formTitle').textContent = 'Edit Kredensial Staf';
+    const subEl = document.getElementById('formSubtitle');
+    if (subEl) subEl.textContent = 'Perbarui profil, peran, dan wilayah staf';
+    document.getElementById('resetFormBtn').classList.remove('hidden');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    if (cancelBtn) cancelBtn.classList.remove('hidden');
+
+    const inputNama = document.getElementById('inputNama');
+    const inputEmail = document.getElementById('inputEmail');
+    const inputPhone = document.getElementById('inputPhone');
+    const inputArea = document.getElementById('inputArea');
+    const passInput = document.getElementById('inputPassword');
+
+    [inputNama, inputEmail, inputPhone, inputArea, passInput].forEach(el => {
+      if (el) { el.disabled = false; el.readOnly = false; }
+    });
+
+    inputNama.value = s.name || '';
+    inputEmail.value = s.email || '';
+    inputPhone.value = s.phone || '';
+    if (inputArea) inputArea.value = s.vehicle || s.area || (s.role === 'kasir' ? 'Outlet Pusat' : '');
+
+    document.querySelectorAll('input[name="staffRole"]').forEach(r => {
+      r.disabled = false;
+      r.checked = (r.value === s.role);
+    });
+
+    passInput.required = false;
+    passInput.value = '';
+    passInput.placeholder = '(Kosongkan jika tidak diubah)';
+    document.getElementById('submitBtnText').textContent = 'Simpan Perubahan';
+
+    let hiddenId = document.getElementById('_editingId');
+    if (!hiddenId) {
+      hiddenId = document.createElement('input');
+      hiddenId.type = 'hidden';
+      hiddenId.id = '_editingId';
+      document.getElementById('staffForm').appendChild(hiddenId);
+    }
+    hiddenId.value = s.id;
+
+    const formContainer = document.getElementById('staffFormContainer');
+    if (formContainer) {
+      formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    setTimeout(() => inputNama.focus(), 200);
+    showToast('Memuat data ' + (s.name || '') + ' untuk diedit.', false);
+  }
+
+  function cancelEditStaff() {
+    editingStaffOriginal = null;
+    resetStaffForm();
+    renderStaffTable();
+    showToast('Perubahan dibatalkan, data dikembalikan seperti semula.', false);
+  }
+
+  async function toggleStaffStatusById(id, btn) {
+    const list = LaundryKu.getStaff();
+    const s = list.find(x => x.id === id);
+    if (!s) return;
+    s.status = s.status === 'active' ? 'inactive' : 'active';
+    const result = typeof LaundryKu.saveStaffAsync === 'function'
+      ? await LaundryKu.saveStaffAsync(s, true)
+      : (LaundryKu.saveStaff(s), { ok: true });
+    if (result && result.ok === false) {
+      showToast('Status diubah lokal, gagal sinkron ke server: ' + (result.error || ''), true);
+    } else {
+      showToast(s.name + (s.status === 'active' ? ' berhasil diaktifkan.' : ' dinonaktifkan.'));
+    }
+    renderStaffTable();
+  }
+
+  // Jalankan render saat halaman siap dan setelah sync database
+  document.addEventListener('DOMContentLoaded', () => renderStaffTable());
+  window.addEventListener('laundryku:synced', function() { renderStaffTable(); });
+
+  function editStaff(name, email, phone, role) {
+    const list = LaundryKu.getStaff();
+    const match = list.find(x => x.email === email || x.name === name);
+    if (match && match.id) {
+      editStaffById(match.id);
+      return;
+    }
+    document.getElementById('formTitle').textContent = 'Edit Kredensial Staf';
+    document.getElementById('resetFormBtn').classList.remove('hidden');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    if (cancelBtn) cancelBtn.classList.remove('hidden');
+    document.getElementById('inputNama').value = name;
+    document.getElementById('inputEmail').value = email;
+    document.getElementById('inputPhone').value = phone;
+    document.querySelectorAll('input[name="staffRole"]').forEach(r => { r.checked = (r.value === role); });
+    const passInput = document.getElementById('inputPassword');
+    passInput.required = false;
+    passInput.placeholder = '(Kosongkan jika tidak diubah)';
+    document.getElementById('submitBtnText').textContent = 'Simpan Perubahan';
+    document.getElementById('inputNama').focus();
+    showToast(`Memuat data ${name} untuk diedit.`, false);
+  }
+
+  function resetStaffForm() {
+    editingStaffOriginal = null;
+    document.getElementById('staffForm').reset();
+    document.getElementById('formTitle').textContent = 'Tambah Akun Staf Baru';
+    const subEl = document.getElementById('formSubtitle');
+    if (subEl) subEl.textContent = 'Buat akses resmi kasir / kurir outlet';
+    document.getElementById('resetFormBtn').classList.add('hidden');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    if (cancelBtn) cancelBtn.classList.add('hidden');
+    const editingId = document.getElementById('_editingId');
+    if (editingId) editingId.value = '';
+    const passInput = document.getElementById('inputPassword');
+    passInput.required = true;
+    passInput.placeholder = 'Minimal 8 karakter';
+    document.getElementById('submitBtnText').textContent = 'Simpan & Daftarkan Akun Staf';
+  }
+
+  async function handleFormSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('inputNama').value.trim();
+    const email = document.getElementById('inputEmail').value.trim();
+    const phone = document.getElementById('inputPhone').value.trim();
+    const areaEl = document.getElementById('inputArea');
+    const area = areaEl ? areaEl.value.trim() : '';
+    const roleEl = document.querySelector('input[name="staffRole"]:checked');
+    const role = roleEl ? roleEl.value : (editingStaffOriginal && editingStaffOriginal.role ? editingStaffOriginal.role : 'kasir');
+    const editingIdEl = document.getElementById('_editingId');
+    const editingId = editingIdEl ? editingIdEl.value.trim() : '';
+    const isEdit = Boolean(editingId || editingStaffOriginal);
+
+    if (!name || !email || !phone) {
+      showToast('Mohon lengkapi Nama, Email, dan Nomor HP staf.', true);
+      return;
+    }
+
+    const initials = name.split(' ').filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    const id = isEdit ? (editingId || editingStaffOriginal.id) : ('staf-' + Date.now());
+    const roleLabel = role === 'admin' ? 'Administrator Outlet' : (role === 'kasir' ? 'Kasir Outlet' : 'Kurir Ekspedisi');
+    const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    const staffObj = {
+      ...(editingStaffOriginal || {}),
+      id,
+      name,
+      email,
+      phone,
+      role,
+      roleLabel,
+      vehicle: area || (editingStaffOriginal ? editingStaffOriginal.vehicle : null) || null,
+      status: editingStaffOriginal && editingStaffOriginal.status ? editingStaffOriginal.status : 'active',
+      joined: editingStaffOriginal && editingStaffOriginal.joined ? editingStaffOriginal.joined : today,
+      initials
+    };
+
+    const submitBtn = document.getElementById('submitBtn');
+    if (typeof LaundryKu.setButtonLoading === 'function') {
+      LaundryKu.setButtonLoading(submitBtn, true, isEdit ? 'Menyimpan Perubahan...' : 'Mendaftarkan...');
+    }
+
+    const result = typeof LaundryKu.saveStaffAsync === 'function'
+      ? await LaundryKu.saveStaffAsync(staffObj, isEdit)
+      : (LaundryKu.saveStaff(staffObj), { ok: true });
+
+    if (typeof LaundryKu.setButtonLoading === 'function') {
+      LaundryKu.setButtonLoading(submitBtn, false);
+    }
+
+    if (result && result.ok === false) {
+      showToast('Gagal menyimpan perubahan ke server MySQL (' + (result.error || 'Error') + ').', true);
+    } else if (isEdit) {
+      showToast('Data staf ' + name + ' berhasil diperbarui dan tersimpan!');
+    } else {
+      showToast('Akun staf baru untuk ' + name + ' berhasil didaftarkan!');
+    }
+
+    resetStaffForm();
+    renderStaffTable();
+  }
+
+  function openResetModal(name, email, phone) {
+    document.getElementById('modalStaffName').textContent = name;
+    document.getElementById('modalStaffEmail').textContent = email;
+    document.getElementById('modalStaffPhone').textContent = phone;
+    generateNewRandomPassword();
+    
+    const modal = document.getElementById('resetModal');
+    const card = document.getElementById('resetModalCard');
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    card.classList.remove('scale-95');
+    card.classList.add('scale-100');
+  }
+
+  function closeResetModal() {
+    const modal = document.getElementById('resetModal');
+    const card = document.getElementById('resetModalCard');
+    card.classList.remove('scale-100');
+    card.classList.add('scale-95');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+  }
+
+  function generateNewRandomPassword() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
+    let res = 'Lndr-';
+    for (let i = 0; i < 6; i++) {
+      res += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    document.getElementById('generatedPassword').value = res;
+  }
+
+  function confirmResetPassword() {
+    const name = document.getElementById('modalStaffName').textContent;
+    const sendWA = document.getElementById('sendWhatsappCheck').checked;
+    closeResetModal();
+    if (sendWA) {
+      showToast(`Password ${name} direset & dikirim via WhatsApp!`);
+    } else {
+      showToast(`Password ${name} berhasil direset.`);
+    }
+  }
+</script></main></div>
+
+</body></html>
